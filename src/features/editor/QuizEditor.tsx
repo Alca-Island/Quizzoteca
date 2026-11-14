@@ -3,10 +3,13 @@ import { useQuizStore } from '../../store/quizStore';
 import { Button } from '../../components/ui/button';
 import { Card, CardContent } from '../../components/ui/card';
 import { ArrowLeft, Save, Plus, Trash2, LayoutGrid, CheckCircle2 } from 'lucide-react';
-import type { Question, QuizSection } from '../../types/quiz';
-import { MinefieldEditor } from './MinefieldEditor';
-import { GuessFusionEditor } from './GuessFusionEditor';
-import { MapEditor } from './MapEditor';
+import type { Question, QuestionType, QuizSection } from '../../types/quiz';
+import {
+  QUESTION_TYPES,
+  QUESTION_TYPE_ORDER,
+  getQuestionDefinition,
+  getQuestionDefinitionByType,
+} from '../questions/registry';
 
 interface QuizEditorProps {
   onBack: () => void;
@@ -168,39 +171,8 @@ function SectionEditor({ quizId, section }: { quizId: string, section: QuizSecti
 
 
 
-  const handleAddMinefield = () => {
-    addQuestion(quizId, section.id, {
-      type: 'MINEFIELD',
-      text: 'New Minefield',
-      timeLimit: 60,
-      grid: Array.from({ length: 20 }, (_, i) => ({
-        id: Math.random().toString(36).substring(2, 9),
-        index: i,
-        hiddenType: 'TEXT',
-        hiddenContent: '',
-      }))
-    } as any);
-  };
-
-  const handleAddGuessFusion = () => {
-    addQuestion(quizId, section.id, {
-      type: 'GUESS_FUSION',
-      text: 'Who is fused?',
-      timeLimit: 30,
-      imageUrl: '',
-      answer1: '',
-      answer2: ''
-    } as any);
-  };
-
-    const handleAddMap = () => {
-    addQuestion(quizId, section.id, {
-      type: 'MAP',
-      text: 'New Map Question',
-      timeLimit: 0,
-      mapImageUrl: '',
-      pins: []
-    } as any);
+  const handleAddQuestion = (type: QuestionType) => {
+    addQuestion(quizId, section.id, getQuestionDefinitionByType(type).createDefault());
   };
 
   return (
@@ -211,20 +183,12 @@ function SectionEditor({ quizId, section }: { quizId: string, section: QuizSecti
           <p className="text-xs text-slate-400">{section.questions.length} domande</p>
         </div>
         <div className="flex gap-2">
-          <Button onClick={handleAddMinefield} variant="secondary" size="sm" className="gap-2">
-             <Plus className="size-4" />
-             Campo Minato
-           </Button>
- 
-           <Button onClick={handleAddGuessFusion} variant="secondary" size="sm" className="gap-2">
-             <Plus className="size-4" />
-             Guess Fusion
-           </Button> 
-
-           <Button onClick={handleAddMap} variant="secondary" size="sm" className="gap-2">
-            <Plus className="size-4" />
-            Mappa
-          </Button>
+          {QUESTION_TYPE_ORDER.map((type) => (
+            <Button key={type} onClick={() => handleAddQuestion(type)} variant="secondary" size="sm" className="gap-2">
+              <Plus className="size-4" />
+              {QUESTION_TYPES[type].label}
+            </Button>
+          ))}
         </div>
       </div>
 
@@ -254,6 +218,8 @@ function QuestionItem({
   onUpdate: (updates: Partial<Question>) => void;
   onDelete: () => void;
 }) {
+  const Editor = getQuestionDefinition(question)?.Editor;
+
   return (
     <Card className="bg-slate-900/20 border-white/5 hover:border-indigo-500/20 transition-colors">
       <CardContent className="pt-6 flex gap-4">
@@ -265,22 +231,11 @@ function QuestionItem({
 
         <div className="flex-1 space-y-4">
 
-          {question.type === 'MINEFIELD' ? (
-            <MinefieldEditor
-              question={question}
-              onUpdate={(updates) => onUpdate(updates as any)}
-            />
-          ) : question.type === 'GUESS_FUSION' ? (
-            <GuessFusionEditor
-              question={question}
-              onUpdate={(updates) => onUpdate(updates as any)}
-            />
-          ) : question.type === 'MAP' ? (
-            <MapEditor
-              question={question}
-              onUpdate={(updates) => onUpdate(updates as any)}
-            />
-          ) : null}
+          {Editor ? (
+            <Editor question={question} onUpdate={onUpdate} />
+          ) : (
+            <p className="text-sm text-slate-500 italic">Tipo di domanda non supportato.</p>
+          )}
         </div>
 
         <div className="flex-none">

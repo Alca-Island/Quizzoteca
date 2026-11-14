@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
+export const generateId = () => Math.random().toString(36).substring(2, 9);
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

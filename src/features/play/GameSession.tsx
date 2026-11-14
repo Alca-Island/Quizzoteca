@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { useQuizStore } from '../../store/quizStore';
 import type { QuizSection } from '../../types/quiz';
-import type { Player } from '../../types/game';
+import { INITIAL_REVEAL_STATE, type Player, type RevealState } from '../../types/game';
 import { Button } from '../../components/ui/button';
 
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Scoreboard } from './Scoreboard';
-import { MinefieldGame } from './MinefieldGame';
-import { GuessFusionGame } from './GuessFusionGame';
-import { MapGame } from './MapGame';
-import { AVAILABLE_MAPS } from '../../utils/mapImages';
+import { getQuestionDefinition } from '../questions/registry';
 
 interface GameSessionProps {
   section: QuizSection;
@@ -20,7 +17,7 @@ interface GameSessionProps {
 
 export function GameSession({ section, players: initialPlayers, onExit }: GameSessionProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [isAnswerRevealed, setIsAnswerRevealed] = useState(false);
+  const [reveal, setReveal] = useState<RevealState>(INITIAL_REVEAL_STATE);
   const { updatePlayerScore, activeSession } = useQuizStore();
 
   // Use players from store if available (preferable for consistency), or fallback to props/initial
@@ -28,21 +25,22 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
   const players = activeSession?.players || initialPlayers;
 
   const currentQuestion = section.questions[currentQuestionIndex];
+  const definition = currentQuestion ? getQuestionDefinition(currentQuestion) : undefined;
+  const QuestionControls = definition?.Controls;
   const isLastQuestion = currentQuestionIndex === section.questions.length - 1;
   const isFirstQuestion = currentQuestionIndex === 0;
 
+  const goToQuestion = (index: number) => {
+    setReveal(INITIAL_REVEAL_STATE);
+    setCurrentQuestionIndex(index);
+  };
+
   const handleNext = () => {
-    if (!isLastQuestion) {
-      setIsAnswerRevealed(false);
-      setCurrentQuestionIndex((prev) => prev + 1);
-    }
+    if (!isLastQuestion) goToQuestion(currentQuestionIndex + 1);
   };
 
   const handlePrev = () => {
-    if (!isFirstQuestion) {
-      setIsAnswerRevealed(false);
-      setCurrentQuestionIndex((prev) => prev - 1);
-    }
+    if (!isFirstQuestion) goToQuestion(currentQuestionIndex - 1);
   };
 
 
@@ -75,18 +73,11 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
             {/* Quick Navigation Dropdown */}
             <select 
                 value={currentQuestionIndex}
-                onChange={(e) => {
-                    setCurrentQuestionIndex(Number(e.target.value));
-                    setIsAnswerRevealed(false);
-                }}
+                onChange={(e) => goToQuestion(Number(e.target.value))}
                 className="bg-slate-900 border border-white/10 rounded-lg text-slate-300 text-sm p-2 focus:ring-2 focus:ring-indigo-500 outline-none"
             >
                 {section.questions.map((q, idx) => {
-                    let label = q.text.substring(0, 30);
-                    if (q.type === 'MAP') {
-                        const mapName = AVAILABLE_MAPS.find(m => m.url === q.mapImageUrl)?.name || 'Mappa';
-                        label = mapName;
-                    }
+                    const label = getQuestionDefinition(q)?.getNavLabel?.(q) ?? (q.text ?? '').substring(0, 30);
                     return (
                         <option key={q.id} value={idx}>
                              {idx + 1}. {label}
@@ -118,37 +109,19 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
         {/* Question Area - Centered in remaining space */}
         <div className="flex-1 flex flex-col items-center gap-8 min-w-0 pb-12 px-4 max-w-7xl mx-auto">
           <AnimatePresence mode="wait">
-            {currentQuestion.type === 'MINEFIELD' ? (
-              <motion.div
-                key={currentQuestion.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="w-full"
-              >
-                <MinefieldGame question={currentQuestion} isRevealed={isAnswerRevealed} />
-              </motion.div>
-            ) : currentQuestion.type === 'GUESS_FUSION' ? (
-              <motion.div
-                key={currentQuestion.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="w-full"
-              >
-                <GuessFusionGame question={currentQuestion} isRevealed={isAnswerRevealed} />
-              </motion.div>
-            ) : currentQuestion.type === 'MAP' ? (
-                <motion.div
-                  key={currentQuestion.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="w-full"
-                >
-                  <MapGame question={currentQuestion} isRevealed={isAnswerRevealed} />
-                </motion.div>
-            ) : null}
+            <motion.div
+              key={currentQuestion.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="w-full"
+            >
+              {definition ? (
+                definition.renderGame({ question: currentQuestion, reveal })
+              ) : (
+                <p className="text-center text-slate-500 italic">Tipo di domanda non supportato.</p>
+              )}
+            </motion.div>
           </AnimatePresence>
 
           {/* Navigation Controls */}
@@ -164,17 +137,23 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
               Prev
             </Button>
 
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setIsAnswerRevealed(!isAnswerRevealed)}
-              className={`rounded-full size-12 border-2 transition-all duration-300 ${isAnswerRevealed
-                ? 'bg-indigo-500/20 border-indigo-500 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
-                : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700'
-                }`}
-            >
-              {isAnswerRevealed ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-            </Button>
+            {QuestionControls ? (
+              <QuestionControls key={currentQuestion.id} question={currentQuestion} reveal={reveal} onRevealChange={setReveal} />
+            ) : (
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => setReveal((prev) => ({ ...prev, answerRevealed: !prev.answerRevealed }))}
+                aria-pressed={reveal.answerRevealed}
+                aria-label={reveal.answerRevealed ? 'Nascondi risposta' : 'Mostra risposta'}
+                className={`rounded-full size-12 border-2 transition-all duration-300 ${reveal.answerRevealed
+                  ? 'bg-indigo-500/20 border-indigo-500 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
+                  : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700'
+                  }`}
+              >
+                {reveal.answerRevealed ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+              </Button>
+            )}
 
             <Button
               variant="premium"

@@ -1,4 +1,4 @@
-export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP';
+export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES';
 
 export interface BaseQuestion {
   id: string;
@@ -43,7 +43,22 @@ export interface MapQuestion extends BaseQuestion {
   pinSize?: number; // Size in pixels, default to 40
 }
 
-export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion;
+export const MAX_CLUES = 8;
+
+export interface Clue {
+  id: string;
+  text: string;
+}
+
+export interface CluesQuestion extends BaseQuestion {
+  type: 'CLUES';
+  answer: string;
+  clues: Clue[];
+}
+
+export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion;
+
+export type QuestionOfType<T extends QuestionType> = Extract<Question, { type: T }>;
 
 export interface QuizSection {
   id: string;

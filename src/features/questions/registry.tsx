@@ -1,0 +1,101 @@
+import type { ComponentType, ReactNode } from 'react';
+import type { Question, QuestionOfType, QuestionType } from '../../types/quiz';
+import type { QuestionControlsProps, QuestionGameProps } from '../../types/game';
+import { generateId } from '../../lib/utils';
+import { AVAILABLE_MAPS } from '../../utils/mapImages';
+import { MinefieldEditor } from '../editor/MinefieldEditor';
+import { GuessFusionEditor } from '../editor/GuessFusionEditor';
+import { MapEditor } from '../editor/MapEditor';
+import { CluesEditor } from '../editor/CluesEditor';
+import { MinefieldGame } from '../play/MinefieldGame';
+import { GuessFusionGame } from '../play/GuessFusionGame';
+import { MapGame } from '../play/MapGame';
+import { CluesControls, CluesGame } from '../play/CluesGame';
+
+export interface QuestionTypeDefinition<Q extends Question> {
+  /** Label shown in the editor "add question" buttons. */
+  label: string;
+  createDefault: () => Omit<Q, 'id'>;
+  Editor: ComponentType<{ question: Q; onUpdate: (updates: Partial<Q>) => void }>;
+  renderGame: (props: QuestionGameProps<Q>) => ReactNode;
+  /** Type-specific session controls. When provided they replace the generic "Occhio" toggle. */
+  Controls?: ComponentType<QuestionControlsProps<Q>>;
+  /** Label for the session navigation dropdown; defaults to the question text. */
+  getNavLabel?: (question: Q) => string;
+}
+
+// Mapped over QuestionType: adding a new type without registering it here is a compile error.
+type QuestionRegistry = { [T in QuestionType]: QuestionTypeDefinition<QuestionOfType<T>> };
+
+export const QUESTION_TYPES: QuestionRegistry = {
+  MINEFIELD: {
+    label: 'Campo Minato',
+    createDefault: () => ({
+      type: 'MINEFIELD',
+      text: 'New Minefield',
+      timeLimit: 60,
+      grid: Array.from({ length: 20 }, (_, i) => ({
+        id: generateId(),
+        index: i,
+        hiddenType: 'TEXT' as const,
+        hiddenContent: '',
+      })),
+    }),
+    Editor: MinefieldEditor,
+    renderGame: ({ question, reveal }) => <MinefieldGame question={question} isRevealed={reveal.answerRevealed} />,
+  },
+  GUESS_FUSION: {
+    label: 'Guess Fusion',
+    createDefault: () => ({
+      type: 'GUESS_FUSION',
+      text: 'Who is fused?',
+      timeLimit: 30,
+      imageUrl: '',
+      answer1: '',
+      answer2: '',
+    }),
+    Editor: GuessFusionEditor,
+    renderGame: ({ question, reveal }) => <GuessFusionGame question={question} isRevealed={reveal.answerRevealed} />,
+  },
+  MAP: {
+    label: 'Mappa',
+    createDefault: () => ({
+      type: 'MAP',
+      text: 'New Map Question',
+      timeLimit: 0,
+      mapImageUrl: '',
+      pins: [],
+    }),
+    Editor: MapEditor,
+    renderGame: ({ question, reveal }) => <MapGame question={question} isRevealed={reveal.answerRevealed} />,
+    getNavLabel: (question) => AVAILABLE_MAPS.find((m) => m.url === question.mapImageUrl)?.name || 'Mappa',
+  },
+  CLUES: {
+    label: 'Indizi',
+    createDefault: () => ({
+      type: 'CLUES',
+      text: 'Nuova domanda a indizi',
+      timeLimit: 0,
+      answer: '',
+      clues: [{ id: generateId(), text: '' }],
+    }),
+    Editor: CluesEditor,
+    renderGame: (props) => <CluesGame {...props} />,
+    Controls: CluesControls,
+  },
+};
+
+export const QUESTION_TYPE_ORDER = Object.keys(QUESTION_TYPES) as QuestionType[];
+
+/**
+ * Looks up the definition for a stored question. Returns undefined for unknown
+ * types (e.g. corrupted or newer localStorage data) so callers can degrade gracefully.
+ */
+export function getQuestionDefinition(question: Question): QuestionTypeDefinition<Question> | undefined {
+  // TS can't correlate `question.type` with the matching registry entry, hence the widening cast.
+  return (QUESTION_TYPES as unknown as Partial<Record<string, QuestionTypeDefinition<Question>>>)[question.type];
+}
+
+export function getQuestionDefinitionByType(type: QuestionType): QuestionTypeDefinition<Question> {
+  return QUESTION_TYPES[type] as unknown as QuestionTypeDefinition<Question>;
+}
