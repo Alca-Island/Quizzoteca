@@ -16,8 +16,8 @@ export function CluesGame({ question, reveal }: QuestionGameProps<CluesQuestion>
 
     return (
         <div className="w-full flex flex-col items-center gap-8">
-            <Card className="bg-slate-900/60 border-white/10 backdrop-blur-xl p-8 text-center shadow-2xl w-full max-w-4xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+            <Card className="bg-paper-dim border-outline  p-8 text-center  w-full max-w-4xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-earth leading-tight">
                     {question.text}
                 </h2>
             </Card>
@@ -31,12 +31,12 @@ export function CluesGame({ question, reveal }: QuestionGameProps<CluesQuestion>
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ type: 'spring', duration: 0.5 }}
-                            className="flex items-center gap-4 bg-slate-900/60 border border-white/10 rounded-xl px-6 py-4 shadow-xl"
+                            className="flex items-center gap-4 bg-paper-dim border border-outline rounded-none px-6 py-4 "
                         >
-                            <span className="size-10 flex-none rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold flex items-center justify-center">
+                            <span className="size-10 flex-none rounded-full bg-ochre/20 border border-ochre/40 text-earth font-bold flex items-center justify-center">
                                 {index + 1}
                             </span>
-                            <p className="text-2xl text-white font-semibold break-words min-w-0">{clue.text}</p>
+                            <p className="text-2xl text-earth font-semibold break-words min-w-0">{clue.text}</p>
                         </motion.li>
                     ))}
                 </AnimatePresence>
@@ -49,10 +49,10 @@ export function CluesGame({ question, reveal }: QuestionGameProps<CluesQuestion>
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
                         transition={{ type: 'spring' }}
-                        className="bg-green-500/10 border-2 border-green-500/40 rounded-2xl px-10 py-6 shadow-xl text-center max-w-4xl"
+                        className="bg-grass/10 border-2 border-grass/40 rounded-none px-10 py-6  text-center max-w-4xl"
                     >
-                        <p className="text-sm uppercase tracking-wider text-green-300/70 mb-1">Soluzione</p>
-                        <p className="text-4xl font-bold text-green-400 break-words">{question.answer}</p>
+                        <p className="text-sm uppercase tracking-wider text-grass-dark mb-1">Soluzione</p>
+                        <p className="text-4xl font-bold text-grass-dark break-words">{question.answer}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -88,7 +88,7 @@ export function CluesControls({ question, reveal, onRevealChange }: QuestionCont
                 disabled={!hasMoreClues}
                 aria-label={`Mostra prossimo indizio (tasto I). Indizi mostrati: ${shown} di ${clueCount}`}
                 title="Prossimo indizio (I)"
-                className="gap-2 border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 font-semibold"
+                className="gap-2 border-ochre/40 bg-ochre/10 text-earth hover:bg-ochre/20 hover:text-earth font-semibold"
             >
                 <Lightbulb className="size-4" />
                 INDIZIO
@@ -103,8 +103,8 @@ export function CluesControls({ question, reveal, onRevealChange }: QuestionCont
                 aria-label={reveal.answerRevealed ? 'Nascondi soluzione (tasto S)' : 'Mostra soluzione (tasto S)'}
                 title="Soluzione (S)"
                 className={`gap-2 font-semibold ${reveal.answerRevealed
-                    ? 'bg-green-500/20 border-green-500 text-green-300 hover:bg-green-500/30 hover:text-green-200'
-                    : 'border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 hover:text-white'
+                    ? 'bg-grass/20 border-grass text-grass-dark hover:bg-grass/30 hover:text-grass-dark'
+                    : 'border-wood bg-sand text-earth hover:bg-paper-dim hover:text-earth'
                     }`}
             >
                 {reveal.answerRevealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

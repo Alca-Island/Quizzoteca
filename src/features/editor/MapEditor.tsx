@@ -58,16 +58,17 @@ export function MapEditor({ question, onUpdate }: MapEditorProps) {
         return (
             <div className="grid grid-cols-2 gap-4">
                 {AVAILABLE_MAPS.map(map => (
-                    <div 
+                    <button
+                        type="button"
                         key={map.id} 
                         onClick={() => handleMapSelect(map.url)}
-                        className="cursor-pointer group relative aspect-video rounded-xl overflow-hidden border-2 border-transparent hover:border-indigo-500 transition-all"
+                        className="group relative aspect-video appearance-none cursor-pointer overflow-hidden border-2 border-transparent bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass hover:border-grass"
                     >
                         <img src={map.url} alt={map.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span className="text-white font-bold text-lg">{map.name}</span>
+                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                            <span className="text-paper font-bold text-lg">{map.name}</span>
                         </div>
-                    </div>
+                    </button>
                 ))}
             </div>
         );
@@ -81,14 +82,14 @@ export function MapEditor({ question, onUpdate }: MapEditorProps) {
                       variant="ghost" 
                       size="sm" 
                       onClick={() => onUpdate({ mapImageUrl: '', pins: [] })}
-                      className="text-slate-400 hover:text-white"
+                      className="text-earth-muted hover:text-earth"
                   >
                       Change Map
                   </Button>
                   
                   {/* Pin Size Slider */}
-                  <div className="flex items-center gap-2 bg-slate-900/50 px-3 py-1 rounded-full border border-white/10">
-                    <span className="text-xs text-slate-400 font-mono">Size: {currentPinSize}px</span>
+                  <div className="flex items-center gap-2 bg-paper-dim px-3 py-1 rounded-full border border-outline">
+                    <span className="text-xs text-earth-muted font-mono">Size: {currentPinSize}px</span>
                     <input 
                       type="range" 
                       min="20" 
@@ -96,19 +97,19 @@ export function MapEditor({ question, onUpdate }: MapEditorProps) {
                       step="5"
                       value={currentPinSize}
                       onChange={(e) => onUpdate({ pinSize: parseInt(e.target.value) })}
-                      className="w-24 accent-indigo-500 cursor-pointer"
+                      className="w-24 accent-grass cursor-pointer"
                     />
                   </div>
                 </div>
 
-                <div className="text-sm text-slate-400">
+                <div className="text-sm text-earth-muted">
                     Click on map to add a pin
                 </div>
             </div>
 
-            <div className="flex gap-6 h-[600px]">
+            <div className="flex flex-col gap-6 lg:h-[600px] lg:flex-row">
                 {/* Map Area - Shrink wrapped */}
-                <div className="flex-1 relative bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex items-center justify-center">
+                <div className="relative flex min-h-[320px] flex-1 items-center justify-center overflow-hidden border border-sand bg-paper lg:min-h-0">
                     <div 
                         ref={imageContainerRef}
                         className="relative block w-fit h-fit max-w-full max-h-full cursor-crosshair"
@@ -131,18 +132,28 @@ export function MapEditor({ question, onUpdate }: MapEditorProps) {
                                   height: `${currentPinSize}px`,
                                   fontSize: `${currentPinSize * 0.4}px` // Scale font size
                                 }}
-                                className={`absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-125 ${
+                                className={`absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-earth transition-transform hover:scale-125 ${
                                     selectedPinId === pin.id ? 'z-20 scale-125' : 'z-10'
                                 }`}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`Pin ${index + 1}`}
+                                aria-pressed={selectedPinId === pin.id}
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     setSelectedPinId(pin.id);
                                 }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedPinId(pin.id);
+                                    }
+                                }}
                             >
-                                <div className={`w-full h-full rounded-full shadow-lg flex items-center justify-center border-2 ${
+                                <div className={`w-full h-full rounded-full  flex items-center justify-center border-2 ${
                                     selectedPinId === pin.id 
-                                        ? 'bg-red-500 border-white text-white' 
-                                        : 'bg-white border-red-500 text-red-500'
+                                        ? 'bg-brick border-paper text-paper'
+                                        : 'bg-paper border-brick text-brick'
                                 }`}>
                                     <span className="font-bold">{index + 1}</span>
                                 </div>
@@ -152,48 +163,48 @@ export function MapEditor({ question, onUpdate }: MapEditorProps) {
                 </div>
 
                 {/* Sidebar Editor for Pin */}
-                <div className="w-80 flex-none space-y-4">
+                <div className="w-full flex-none space-y-4 lg:w-80">
                      {selectedPin ? (
-                         <Card className="bg-slate-900/50 border-white/10">
+                         <Card className="bg-paper-dim border-outline">
                              <CardContent className="p-4 space-y-4">
                                  <div className="flex items-center justify-between">
-                                     <h3 className="font-bold text-white flex items-center gap-2">
-                                         <MapPinIcon className="size-4 text-red-400" />
+                                     <h3 className="font-bold text-earth flex items-center gap-2">
+                                         <MapPinIcon className="size-4 text-brick" />
                                          Pin #{question.pins.findIndex(p => p.id === selectedPin.id) + 1}
                                      </h3>
                                      <Button 
                                          variant="ghost" 
                                          size="icon" 
                                          onClick={() => handleDeletePin(selectedPin.id)}
-                                         className="h-8 w-8 text-slate-500 hover:text-red-400"
+                                         className="h-8 w-8 text-earth-muted hover:text-brick"
                                      >
                                          <Trash2 className="size-4" />
                                      </Button>
                                  </div>
 
                                  <div className="space-y-2">
-                                     <label className="text-xs font-semibold text-slate-400">Domanda</label>
+                                     <label className="text-xs font-semibold text-earth-muted">Domanda</label>
                                      <textarea 
                                          value={selectedPin.question}
                                          onChange={(e) => handleUpdatePin(selectedPin.id, { question: e.target.value })}
-                                         className="w-full bg-slate-950/50 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-indigo-500 min-h-[80px]"
+                                         className="w-full bg-paper border border-outline rounded-none p-2 text-sm text-earth focus:outline-none focus:border-grass min-h-[80px]"
                                          placeholder="Scrivi la domanda..."
                                      />
                                  </div>
 
                                  <div className="space-y-2">
-                                     <label className="text-xs font-semibold text-slate-400">Risposta</label>
+                                     <label className="text-xs font-semibold text-earth-muted">Risposta</label>
                                      <textarea 
                                          value={selectedPin.answer}
                                          onChange={(e) => handleUpdatePin(selectedPin.id, { answer: e.target.value })}
-                                         className="w-full bg-slate-950/50 border border-white/10 rounded-lg p-2 text-sm text-white focus:outline-none focus:border-green-500 min-h-[80px]"
+                                         className="w-full bg-paper border border-outline rounded-none p-2 text-sm text-earth focus:outline-none focus:border-grass min-h-[80px]"
                                          placeholder="Scrivi la risposta..."
                                      />
                                  </div>
                              </CardContent>
                          </Card>
                      ) : (
-                         <div className="h-full flex flex-col items-center justify-center text-slate-500 p-8 text-center border border-dashed border-slate-800 rounded-xl">
+                         <div className="h-full flex flex-col items-center justify-center text-earth-muted p-8 text-center border border-dashed border-sand rounded-none">
                              <MapPinIcon className="size-8 opacity-20 mb-2" />
                              <p className="text-sm">Seleziona un pin sulla mappa per modificarlo</p>
                          </div>

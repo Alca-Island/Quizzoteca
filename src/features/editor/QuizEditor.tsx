@@ -61,13 +61,13 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="text-2xl font-bold text-white bg-transparent border-none focus:outline-none focus:ring-0 placeholder:text-slate-600 w-full"
+                className="w-full border-none bg-transparent text-2xl font-bold text-earth placeholder:text-earth-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-grass"
                 placeholder="Quiz Title"
               />
               <input
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="text-slate-400 text-sm bg-transparent border-none focus:outline-none focus:ring-0 placeholder:text-slate-600 w-full"
+                className="w-full border-none bg-transparent text-sm text-earth-muted placeholder:text-earth-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-grass"
                 placeholder="Quiz Description"
               />
             </div>
@@ -76,7 +76,7 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
         <Button
           onClick={handleSaveMetadata}
           variant={saveStatus === 'saved' ? "premium" : "outline"}
-          className={`gap-2 transition-all duration-300 ${saveStatus === 'saved' ? 'bg-green-500/20 text-green-400 border-green-500/50 hover:bg-green-500/30' : ''}`}
+          className={`gap-2 transition-all duration-300 ${saveStatus === 'saved' ? 'bg-grass/20 text-grass-dark border-grass/50 hover:bg-grass/30' : ''}`}
         >
           {saveStatus === 'saved' ? (
             <>
@@ -92,11 +92,11 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
         </Button>
       </div>
 
-      <div className="flex gap-6 flex-1 min-h-0">
+      <div className="flex flex-1 min-h-0 flex-col gap-6 md:flex-row">
         {/* Left Sidebar: Tabelloni List */}
-        <div className="w-1/4 flex flex-col gap-4 bg-slate-900/30 p-4 rounded-xl border border-white/5 overflow-y-auto">
+        <div className="flex w-full flex-none flex-col gap-4 overflow-y-auto border border-outline bg-paper-dim p-4 md:w-1/4">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-semibold text-slate-300 flex items-center gap-2">
+            <h3 className="font-semibold text-earth flex items-center gap-2">
               <LayoutGrid className="size-4" />
               Tabelloni
             </h3>
@@ -109,9 +109,9 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
             {quiz.sections.map(section => (
               <div
                 key={section.id}
-                className={`p-3 rounded-lg border transition-all cursor-pointer group flex items-center justify-between ${section.id === activeSectionId
-                  ? 'bg-indigo-500/20 border-indigo-500/50 text-white'
-                  : 'bg-slate-900/40 border-slate-800 text-slate-400 hover:border-slate-600'
+                className={`p-3 rounded-none border transition-all cursor-pointer group flex items-center justify-between ${section.id === activeSectionId
+                  ? 'bg-grass/20 border-grass/50 text-earth'
+                  : 'bg-paper-dim border-sand text-earth-muted hover:border-earth-muted'
                   }`}
                 onClick={() => setActiveSectionId(section.id)}
               >
@@ -119,13 +119,14 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
                   type="text"
                   value={section.title}
                   onChange={(e) => updateSection(quiz.id, section.id, e.target.value)}
-                  className="bg-transparent border-none focus:outline-none w-full mr-2 font-medium"
+                  className="mr-2 w-full border-none bg-transparent font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-grass"
                   onClick={(e) => e.stopPropagation()} // Focus input without re-selecting
+                  onFocus={() => setActiveSectionId(section.id)}
                 />
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-6 opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400"
+                  className="size-6 opacity-100 text-earth-muted group-hover:opacity-100 group-focus-within:opacity-100 hover:text-brick sm:opacity-0"
                   onClick={(e) => {
                     e.stopPropagation();
                     const confirm = window.confirm("Cancellare questo tabellone e le sue domande?");
@@ -137,7 +138,7 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
               </div>
             ))}
             {quiz.sections.length === 0 && (
-              <div className="text-sm text-slate-500 text-center py-8 italic">
+              <div className="text-sm text-earth-muted text-center py-8 italic">
                 Nessun tabellone. <br /> Clicca + per iniziare.
               </div>
             )}
@@ -145,9 +146,9 @@ export function QuizEditor({ onBack }: QuizEditorProps) {
         </div>
 
         {/* Right Content: Selected Tabellone Content */}
-        <div className="flex-1 overflow-y-auto pr-2">
+        <div className="min-h-0 flex-1 overflow-y-auto pr-2">
           {!activeSection ? (
-            <div className="h-full flex flex-col items-center justify-center text-slate-500 space-y-4">
+            <div className="h-full flex flex-col items-center justify-center text-earth-muted space-y-4">
               <LayoutGrid className="size-16 opacity-20" />
               <p>Seleziona un Tabellone per modificarne le domande</p>
             </div>
@@ -177,12 +178,12 @@ function SectionEditor({ quizId, section }: { quizId: string, section: QuizSecti
 
   return (
     <div className="space-y-6 pb-20">
-      <div className="flex items-center justify-between bg-slate-900/40 p-4 rounded-lg border border-white/5 sticky top-0 z-10 backdrop-blur-md">
+      <div className="flex items-center justify-between bg-paper-dim p-4 rounded-none border border-outline sticky top-0 z-10 ">
         <div>
-          <h2 className="text-xl font-bold text-white">{section.title}</h2>
-          <p className="text-xs text-slate-400">{section.questions.length} domande</p>
+          <h2 className="text-xl font-bold text-earth">{section.title}</h2>
+          <p className="text-xs text-earth-muted">{section.questions.length} domande</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {QUESTION_TYPE_ORDER.map((type) => (
             <Button key={type} onClick={() => handleAddQuestion(type)} variant="secondary" size="sm" className="gap-2">
               <Plus className="size-4" />
@@ -221,10 +222,10 @@ function QuestionItem({
   const Editor = getQuestionDefinition(question)?.Editor;
 
   return (
-    <Card className="bg-slate-900/20 border-white/5 hover:border-indigo-500/20 transition-colors">
+    <Card className="bg-paper-dim border-outline hover:border-grass/20 transition-colors">
       <CardContent className="pt-6 flex gap-4">
         <div className="flex-none flex flex-col items-center gap-2">
-          <div className="size-8 rounded-full bg-slate-800 flex items-center justify-center text-sm font-bold text-slate-400">
+          <div className="size-8 rounded-full bg-sand flex items-center justify-center text-sm font-bold text-earth-muted">
             {index + 1}
           </div>
         </div>
@@ -234,12 +235,12 @@ function QuestionItem({
           {Editor ? (
             <Editor question={question} onUpdate={onUpdate} />
           ) : (
-            <p className="text-sm text-slate-500 italic">Tipo di domanda non supportato.</p>
+            <p className="text-sm text-earth-muted italic">Tipo di domanda non supportato.</p>
           )}
         </div>
 
         <div className="flex-none">
-          <Button variant="ghost" size="icon" onClick={onDelete} className="text-slate-500 hover:text-red-400">
+          <Button variant="ghost" size="icon" onClick={onDelete} className="text-earth-muted hover:text-brick">
             <Trash2 className="size-4" />
           </Button>
         </div>

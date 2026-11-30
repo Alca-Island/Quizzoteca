@@ -1,10 +1,76 @@
 @import "tailwindcss";
 
 @theme {
-  --color-slate-950: #020617;
+  --color-grass: #3e7130;
+  --color-grass-dark: #2e5629;
+  --color-water: #1683b5;
+  --color-water-dark: #126389;
+  --color-sand: #eac765;
+  --color-ochre: #8e5a13;
+  --color-wood: #a86632;
+  --color-earth: #342417;
+  --color-earth-muted: #634b32;
+  --color-paper: #f5e8c1;
+  --color-paper-dim: #e6d39e;
+  --color-outline: #4a321f;
+  --color-brick: #a83424;
+  --color-brick-dark: #81291d;
+
+  --color-primary: var(--color-grass);
+  --color-primary-foreground: #fff8df;
+  --color-secondary: var(--color-sand);
+  --color-secondary-foreground: var(--color-earth);
+  --color-destructive: var(--color-brick);
+  --color-destructive-foreground: #fff8df;
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-earth);
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-earth);
+  --color-muted-foreground: var(--color-earth-muted);
+  --color-accent: var(--color-paper-dim);
+  --color-accent-foreground: var(--color-earth);
+  --color-border: var(--color-outline);
+  --color-input: var(--color-outline);
+  --color-ring: var(--color-grass-dark);
 }
 
-:root {
-  background-color: var(--color-slate-950);
-  color: white;
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-paper);
+    color: var(--color-earth);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+.pixel-world {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgb(74 50 31 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(74 50 31 / 3%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

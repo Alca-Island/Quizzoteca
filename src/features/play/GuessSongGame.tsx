@@ -90,13 +90,13 @@ export function GuessSongGame({ question, reveal }: QuestionGameProps<GuessSongQ
 
     return (
         <div className="w-full flex flex-col items-center gap-8">
-            <Card className="bg-slate-900/60 border-white/10 backdrop-blur-xl p-8 text-center shadow-2xl w-full max-w-4xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+            <Card className="bg-paper-dim border-outline  p-8 text-center  w-full max-w-4xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-earth leading-tight">
                     {question.text}
                 </h2>
             </Card>
 
-            <div className="relative w-full max-w-3xl aspect-video rounded-2xl overflow-hidden border border-white/10 bg-slate-950 shadow-2xl">
+            <div className="relative w-full max-w-3xl aspect-video rounded-none overflow-hidden border border-outline bg-paper ">
                 {/* Kept mounted (just invisible) so playback continues seamlessly when the video is revealed. */}
                 <div
                     ref={containerRef}
@@ -105,15 +105,15 @@ export function GuessSongGame({ question, reveal }: QuestionGameProps<GuessSongQ
                 />
 
                 {!reveal.answerRevealed && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-gradient-to-br from-indigo-950 via-slate-950 to-fuchsia-950">
+                    <div className="pixel-world absolute inset-0 flex flex-col items-center justify-center gap-6">
                         <motion.div
                             animate={isPlaying ? { scale: [1, 1.12, 1] } : { scale: 1 }}
                             transition={isPlaying ? { repeat: Infinity, duration: 0.9 } : undefined}
-                            className="size-32 rounded-full bg-fuchsia-500/20 border-2 border-fuchsia-400/50 flex items-center justify-center shadow-[0_0_40px_rgba(217,70,239,0.35)]"
+                            className="flex size-32 items-center justify-center rounded-full border-2 border-water bg-paper"
                         >
-                            <Music className="size-16 text-fuchsia-300" />
+                            <Music className="size-16 text-water-dark" />
                         </motion.div>
-                        <p className="text-lg font-semibold text-slate-300" aria-live="polite">
+                        <p className="text-lg font-semibold text-earth" aria-live="polite">
                             {status === 'error'
                                 ? 'Video non disponibile'
                                 : status === 'loading'
@@ -135,10 +135,10 @@ export function GuessSongGame({ question, reveal }: QuestionGameProps<GuessSongQ
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
                         transition={{ type: 'spring' }}
-                        className="bg-green-500/10 border-2 border-green-500/40 rounded-2xl px-10 py-6 shadow-xl text-center max-w-4xl"
+                        className="bg-grass/10 border-2 border-grass/40 rounded-none px-10 py-6  text-center max-w-4xl"
                     >
-                        <p className="text-sm uppercase tracking-wider text-green-300/70 mb-1">Soluzione</p>
-                        <p className="text-4xl font-bold text-green-400 break-words">{question.answer}</p>
+                        <p className="text-sm uppercase tracking-wider text-grass-dark mb-1">Soluzione</p>
+                        <p className="text-4xl font-bold text-grass-dark break-words">{question.answer}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -204,7 +204,7 @@ export function GuessSongControls({ question, reveal, onRevealChange }: Question
                 aria-pressed={isPlaying}
                 aria-label={isPlaying ? 'Metti in pausa (tasto P)' : 'Riproduci (tasto P)'}
                 title={isPlaying ? 'Pausa (P)' : 'Play (P)'}
-                className="gap-2 border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-300 hover:bg-fuchsia-500/20 hover:text-fuchsia-200 font-semibold"
+                className="gap-2 border-water/40 bg-water/10 text-water-dark hover:bg-water/20 hover:text-water-dark font-semibold"
             >
                 {isPlaying ? <Pause className="size-4" /> : <Play className="size-4" />}
                 {isPlaying ? 'PAUSA' : 'PLAY'}
@@ -218,7 +218,7 @@ export function GuessSongControls({ question, reveal, onRevealChange }: Question
                 disabled={!canControl}
                 aria-label="Ricomincia dall'inizio (tasto R)"
                 title="Ricomincia (R)"
-                className="size-11 border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 hover:text-white"
+                className="size-11 border-wood bg-sand text-earth hover:bg-paper-dim hover:text-earth"
             >
                 <RotateCcw className="size-4" />
             </Button>
@@ -231,8 +231,8 @@ export function GuessSongControls({ question, reveal, onRevealChange }: Question
                 aria-label={reveal.answerRevealed ? 'Nascondi soluzione (tasto S)' : 'Mostra soluzione (tasto S)'}
                 title="Soluzione (S)"
                 className={`gap-2 font-semibold ${reveal.answerRevealed
-                    ? 'bg-green-500/20 border-green-500 text-green-300 hover:bg-green-500/30 hover:text-green-200'
-                    : 'border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 hover:text-white'
+                    ? 'bg-grass/20 border-grass text-grass-dark hover:bg-grass/30 hover:text-grass-dark'
+                    : 'border-wood bg-sand text-earth hover:bg-paper-dim'
                     }`}
             >
                 {reveal.answerRevealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

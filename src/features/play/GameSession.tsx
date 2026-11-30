@@ -48,10 +48,10 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
   if (!currentQuestion) {
     return (
       <div className="flex flex-col items-center justify-center h-[80vh] text-center space-y-8">
-        <h2 className="text-4xl font-bold text-white">Section Completed!</h2>
+        <h2 className="text-4xl font-bold text-earth">Section Completed!</h2>
 
         <div className="w-full max-w-4xl">
-          <h3 className="text-2xl text-indigo-300 mb-6">Current Scores</h3>
+          <h3 className="text-2xl text-grass-dark mb-6">Current Scores</h3>
           <Scoreboard players={players} onUpdateScore={updatePlayerScore} />
         </div>
 
@@ -63,9 +63,9 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
   return (
     <div className="flex flex-col min-h-[calc(100vh-8rem)]">
       {/* Top Bar Controls */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
-            <Button variant="ghost" onClick={onExit} className="text-slate-400 hover:text-white">
+            <Button variant="ghost" onClick={onExit} className="text-earth-muted hover:text-earth">
             <ArrowLeft className="mr-2 size-4" />
             Exit Section
             </Button>
@@ -74,7 +74,7 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
             <select 
                 value={currentQuestionIndex}
                 onChange={(e) => goToQuestion(Number(e.target.value))}
-                className="bg-slate-900 border border-white/10 rounded-lg text-slate-300 text-sm p-2 focus:ring-2 focus:ring-indigo-500 outline-none"
+                className="bg-paper-dim border border-outline rounded-none text-earth text-sm p-2 focus:ring-2 focus:ring-grass outline-none"
             >
                 {section.questions.map((q, idx) => {
                     const label = getQuestionDefinition(q)?.getNavLabel?.(q) ?? (q.text ?? '').substring(0, 30);
@@ -87,7 +87,7 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
             </select>
         </div>
 
-        <div className="text-slate-400 font-mono">
+        <div className="text-earth-muted font-mono">
           Question {currentQuestionIndex + 1} / {section.questions.length}
         </div>
       </div>
@@ -97,10 +97,10 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
 
         {/* Left Sidebar: Scoreboard */}
         <div className="w-72 flex-none hidden lg:block relative z-10 pl-6 pt-12">
-          <div className="sticky top-12 bg-slate-900/50 rounded-xl p-4 border border-white/5 backdrop-blur-sm">
+          <div className="sticky top-12 bg-paper-dim rounded-none p-4 border border-outline ">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Classifica</h3>
-              <div className="text-xs text-slate-600 font-mono">{players.length} Players</div>
+              <h3 className="text-xs font-bold text-earth-muted uppercase tracking-wider">Classifica</h3>
+              <div className="text-xs text-earth-muted font-mono">{players.length} Players</div>
             </div>
             <Scoreboard players={players} onUpdateScore={updatePlayerScore} compact={true} />
           </div>
@@ -119,19 +119,19 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
               {definition ? (
                 definition.renderGame({ question: currentQuestion, reveal })
               ) : (
-                <p className="text-center text-slate-500 italic">Tipo di domanda non supportato.</p>
+                <p className="text-center text-earth-muted italic">Tipo di domanda non supportato.</p>
               )}
             </motion.div>
           </AnimatePresence>
 
           {/* Navigation Controls */}
-          <div className="flex items-center justify-center gap-4 bg-slate-900/40 p-3 rounded-2xl border border-white/5 backdrop-blur-sm">
+          <div className="flex flex-wrap items-center justify-center gap-2 border border-outline bg-paper-dim p-3">
             <Button
               variant="outline"
               size="lg"
               onClick={handlePrev}
               disabled={isFirstQuestion}
-              className="w-32 border-slate-700 bg-slate-800/50 hover:bg-slate-700 hover:text-white text-slate-300 transition-all font-semibold"
+              className="w-32 border-wood bg-sand text-earth transition-all font-semibold hover:bg-paper-dim hover:text-earth"
             >
               <ArrowLeft className="mr-2 size-4" />
               Prev
@@ -147,8 +147,8 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
                 aria-pressed={reveal.answerRevealed}
                 aria-label={reveal.answerRevealed ? 'Nascondi risposta' : 'Mostra risposta'}
                 className={`rounded-full size-12 border-2 transition-all duration-300 ${reveal.answerRevealed
-                  ? 'bg-indigo-500/20 border-indigo-500 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
-                  : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700'
+                  ? 'bg-grass/20 border-grass text-grass-dark'
+                  : 'bg-sand border-wood text-earth hover:bg-paper-dim'
                   }`}
               >
                 {reveal.answerRevealed ? <EyeOff className="size-5" /> : <Eye className="size-5" />}

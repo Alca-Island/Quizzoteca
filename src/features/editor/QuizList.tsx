@@ -35,12 +35,12 @@ export function QuizList() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-white">My Quizzes</h2>
-          <p className="text-slate-400 mt-1">Manage and create your quiz collection.</p>
+          <h2 className="text-3xl font-bold tracking-tight text-earth">My Quizzes</h2>
+          <p className="text-earth-muted mt-1">Manage and create your quiz collection.</p>
         </div>
-        <Button onClick={handleCreateQuiz} className="gap-2 shadow-lg shadow-indigo-500/20" variant="premium">
+        <Button onClick={handleCreateQuiz} className="gap-2" variant="premium">
           <Plus className="size-4" />
           Create Quiz
         </Button>
@@ -48,12 +48,12 @@ export function QuizList() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {quizzes.length === 0 && (
-          <div className="col-span-full flex flex-col items-center justify-center p-12 border border-dashed border-slate-800 rounded-xl bg-slate-950/50 text-center">
-            <div className="size-16 rounded-full bg-slate-900 flex items-center justify-center mb-4">
-              <Plus className="size-8 text-slate-600" />
+          <div className="col-span-full flex flex-col items-center justify-center p-12 border border-dashed border-sand rounded-none bg-paper text-center">
+            <div className="size-16 rounded-full bg-paper-dim flex items-center justify-center mb-4">
+              <Plus className="size-8 text-earth-muted" />
             </div>
-            <h3 className="text-lg font-medium text-slate-200">No quizzes yet</h3>
-            <p className="text-slate-500 mt-1 max-w-sm">
+            <h3 className="text-lg font-medium text-earth">No quizzes yet</h3>
+            <p className="text-earth-muted mt-1 max-w-sm">
               Get started by creating your first quiz. It will be fun, promised!
             </p>
             <Button onClick={handleCreateQuiz} variant="outline" className="mt-4">
@@ -65,31 +65,37 @@ export function QuizList() {
         {quizzes.map((quiz) => (
           <Card
             key={quiz.id}
-            className="group relative overflow-hidden border-white/5 bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300 hover:border-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/10 cursor-pointer"
+            role="button"
+            tabIndex={0}
+            aria-label={`Modifica il quiz ${quiz.title}`}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+              event.preventDefault();
+              handleEditQuiz(quiz.id);
+            }}
+            className="group relative cursor-pointer border-outline bg-paper transition-colors hover:border-grass hover:bg-paper-dim focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass"
             onClick={() => handleEditQuiz(quiz.id)}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-            <CardHeader className="relative z-10">
-              <CardTitle className="group-hover:text-indigo-400 transition-colors">{quiz.title}</CardTitle>
+            <CardHeader>
+              <CardTitle className="group-hover:text-grass-dark transition-colors">{quiz.title}</CardTitle>
               <CardDescription className="line-clamp-2 mt-2">
                 {quiz.description}
               </CardDescription>
             </CardHeader>
 
-            <CardFooter className="flex justify-between text-xs text-slate-500 mt-auto relative z-10">
+            <CardFooter className="flex justify-between text-xs text-earth-muted mt-auto">
               <div className="flex items-center gap-1">
                 <Calendar className="size-3" />
                 {new Date(quiz.updatedAt).toLocaleDateString()}
               </div>
               <div className="flex items-center gap-2">
-                <span className="bg-slate-800 px-2 py-1 rounded-full text-slate-300">
+                <span className="bg-sand px-2 py-1 rounded-full text-earth">
                   {quiz.sections.reduce((acc, s) => acc + s.questions.length, 0)} questions
                 </span>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-slate-400 hover:text-red-400 hover:bg-red-950/30 -mr-2"
+                  className="h-8 w-8 text-earth-muted hover:text-brick hover:bg-brick/10 -mr-2"
                   onClick={(e) => handleDeleteQuiz(e, quiz.id)}
                 >
                   <Trash2 className="size-4" />

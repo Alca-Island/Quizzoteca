@@ -20,15 +20,15 @@ export function GameHub({ quizId, onSelectSection, onExit }: GameHubProps) {
     return (
         <div className="max-w-7xl mx-auto space-y-8 p-6 h-[calc(100vh-4rem)] flex flex-col">
             {/* Header / Title Bar */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                    <h1 className="text-4xl font-bold text-white tracking-tight flex items-center gap-3">
-                        <Trophy className="size-8 text-yellow-400" />
-                        {quiz.title} <span className="text-slate-500 font-thin">|</span> Hub
+                    <h1 className="flex items-center gap-3 text-3xl font-bold tracking-tight text-earth sm:text-4xl">
+                        <Trophy className="size-8 text-ochre" />
+                        {quiz.title} <span className="text-earth-muted font-thin">|</span> Hub
                     </h1>
-                    <p className="text-slate-400 mt-1">Scegli un Tabellone per giocare</p>
+                    <p className="text-earth-muted mt-1">Scegli un Tabellone per giocare</p>
                 </div>
-                <Button variant="ghost" onClick={() => { endSession(); onExit(); }} className="text-slate-400 hover:text-red-400">
+                <Button variant="ghost" onClick={() => { endSession(); onExit(); }} className="text-earth-muted hover:text-brick">
                     <LogOut className="mr-2 size-4" />
                     Termina Sessione
                 </Button>
@@ -41,22 +41,30 @@ export function GameHub({ quizId, onSelectSection, onExit }: GameHubProps) {
                         {quiz.sections.map(section => (
                             <Card
                                 key={section.id}
-                                className="bg-slate-900/40 border-white/5 hover:border-indigo-500/40 hover:bg-slate-900/60 transition-all cursor-pointer group"
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`Gioca il tabellone ${section.title}`}
+                                onKeyDown={(event) => {
+                                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                                    event.preventDefault();
+                                    onSelectSection(section.id);
+                                }}
+                                className="group cursor-pointer border-outline bg-paper transition-colors hover:border-grass hover:bg-paper-dim focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass"
                                 onClick={() => onSelectSection(section.id)}
                             >
                                 <CardHeader>
-                                    <CardTitle className="text-2xl text-white group-hover:text-indigo-400 transition-colors flex items-center justify-between">
+                                    <CardTitle className="text-2xl text-earth group-hover:text-grass-dark transition-colors flex items-center justify-between">
                                         {section.title}
                                         <Play className="size-6 opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </CardTitle>
-                                    <CardDescription className="text-slate-400">
+                                    <CardDescription className="text-earth-muted">
                                         {section.questions.length} Domande
                                     </CardDescription>
                                 </CardHeader>
                             </Card>
                         ))}
                         {quiz.sections.length === 0 && (
-                            <div className="col-span-full text-center text-slate-500 py-12 border border-dashed border-slate-800 rounded-xl">
+                            <div className="col-span-full text-center text-earth-muted py-12 border border-dashed border-sand rounded-none">
                                 Nessun tabellone disponibile.
                             </div>
                         )}
@@ -64,8 +72,8 @@ export function GameHub({ quizId, onSelectSection, onExit }: GameHubProps) {
                 </div>
 
                 {/* Right Sidebar: Persistent Scoreboard */}
-                <div className="bg-slate-950/30 rounded-xl border border-white/5 p-4 flex flex-col">
-                    <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                <div className="bg-paper rounded-none border border-outline p-4 flex flex-col">
+                    <h3 className="text-lg font-semibold text-earth mb-4 flex items-center gap-2">
                         <Users className="size-4" />
                         Classifica
                     </h3>

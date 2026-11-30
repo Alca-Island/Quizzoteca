@@ -46,10 +46,10 @@ export function QuizPlayer() {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="text-center space-y-4 mb-12">
-        <h2 className="text-4xl font-bold tracking-tight text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+        <h2 className="text-4xl font-bold tracking-tight text-grass-dark">
           Ready to Play?
         </h2>
-        <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+        <p className="text-earth-muted text-lg max-w-2xl mx-auto">
           Choose a Quiz to start a new Session.
         </p>
       </div>
@@ -58,27 +58,33 @@ export function QuizPlayer() {
         {quizzes.map((quiz) => (
           <Card
             key={quiz.id}
-            className="group relative overflow-hidden border-white/5 bg-slate-900/40 hover:bg-slate-900/60 transition-all duration-300 hover:border-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/10 cursor-pointer"
+            role="button"
+            tabIndex={0}
+            aria-label={`Avvia la configurazione del quiz ${quiz.title}`}
+            onKeyDown={(event) => {
+              if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+              event.preventDefault();
+              setSelectedQuizId(quiz.id);
+            }}
+            className="group relative cursor-pointer border-outline bg-paper transition-colors hover:border-grass hover:bg-paper-dim focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass"
             onClick={() => setSelectedQuizId(quiz.id)}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-            <CardHeader className="relative z-10">
-              <CardTitle className="text-xl group-hover:text-indigo-400 transition-colors">{quiz.title}</CardTitle>
+            <CardHeader>
+              <CardTitle className="text-xl group-hover:text-grass-dark transition-colors">{quiz.title}</CardTitle>
               <CardDescription className="line-clamp-2 mt-2">
                 {quiz.description}
               </CardDescription>
             </CardHeader>
 
-            <CardFooter className="flex justify-between items-center mt-auto relative z-10">
-              <div className="flex gap-4 text-xs text-slate-500">
+            <CardFooter className="flex justify-between items-center mt-auto">
+              <div className="flex gap-4 text-xs text-earth-muted">
                 <div className="flex items-center gap-1">
                   <HelpCircle className="size-3" />
                   {quiz.sections.reduce((acc, s) => acc + s.questions.length, 0)} Qs
                 </div>
               </div>
 
-              <Button size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity" variant="premium">
+              <Button size="sm" className="opacity-100 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 sm:opacity-0" variant="premium">
                 <Play className="size-3 mr-1" /> Setup
               </Button>
             </CardFooter>

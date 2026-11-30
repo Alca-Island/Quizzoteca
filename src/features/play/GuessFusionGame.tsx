@@ -10,8 +10,8 @@ interface GuessFusionGameProps {
 export function GuessFusionGame({ question, isRevealed }: GuessFusionGameProps) {
     return (
         <div className="w-full flex flex-col items-center gap-8">
-            <Card className="bg-slate-900/60 border-white/10 backdrop-blur-xl p-8 text-center shadow-2xl w-full max-w-4xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+            <Card className="bg-paper-dim border-outline  p-8 text-center  w-full max-w-4xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-earth leading-tight">
                     {question.text}
                 </h2>
             </Card>
@@ -20,7 +20,7 @@ export function GuessFusionGame({ question, isRevealed }: GuessFusionGameProps) 
                 {/* Main Image Container */}
                 <motion.div
                     layout
-                    className="relative w-full max-w-2xl aspect-square bg-slate-950/50 rounded-2xl border-2 border-slate-800 overflow-hidden shadow-2xl flex-shrink-0"
+                    className="relative w-full max-w-2xl aspect-square bg-paper rounded-none border-2 border-sand overflow-hidden  flex-shrink-0"
                 >
                     <img
                         src={question.imageUrl}
@@ -36,13 +36,13 @@ export function GuessFusionGame({ question, isRevealed }: GuessFusionGameProps) 
                             initial={{ opacity: 0, x: 20, width: 0 }}
                             animate={{ opacity: 1, x: 0, width: 'auto' }}
                             exit={{ opacity: 0, x: 20, width: 0 }}
-                            className="flex flex-col gap-6 min-w-[300px] items-center md:items-start justify-center h-full overflow-hidden"
+                            className="flex h-full w-full min-w-0 flex-col items-center justify-center gap-6 overflow-hidden md:items-start"
                         >
                             <motion.div
                                 initial={{ opacity: 0, x: -50, scale: 0.8 }}
                                 animate={{ opacity: 1, x: 0, scale: 1 }}
                                 transition={{ delay: 0.1, type: "spring" }}
-                                className="bg-indigo-600 text-white font-bold text-3xl px-10 py-6 rounded-2xl shadow-xl border-2 border-white/20 w-full text-center whitespace-nowrap"
+                                className="w-full break-words border-2 border-outline bg-grass px-4 py-6 text-center text-2xl font-bold text-paper sm:px-10 sm:text-3xl"
                             >
                                 {question.answer1}
                             </motion.div>
@@ -50,7 +50,7 @@ export function GuessFusionGame({ question, isRevealed }: GuessFusionGameProps) 
                                 initial={{ opacity: 0, scale: 0 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.3 }}
-                                className="text-slate-400 font-bold text-4xl py-2 w-full text-center"
+                                className="text-earth-muted font-bold text-4xl py-2 w-full text-center"
                             >
                                 +
                             </motion.div>
@@ -58,7 +58,7 @@ export function GuessFusionGame({ question, isRevealed }: GuessFusionGameProps) 
                                 initial={{ opacity: 0, x: -50, scale: 0.8 }}
                                 animate={{ opacity: 1, x: 0, scale: 1 }}
                                 transition={{ delay: 0.5, type: "spring" }}
-                                className="bg-purple-600 text-white font-bold text-3xl px-10 py-6 rounded-2xl shadow-xl border-2 border-white/20 w-full text-center whitespace-nowrap"
+                                className="w-full break-words border-2 border-outline bg-water-dark px-4 py-6 text-center text-2xl font-bold text-paper sm:px-10 sm:text-3xl"
                             >
                                 {question.answer2}
                             </motion.div>
