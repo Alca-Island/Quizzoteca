@@ -9,7 +9,7 @@ interface CluesEditorProps {
     onUpdate: (updates: Partial<CluesQuestion>) => void;
 }
 
-const inputClassName = 'bg-slate-950 border-slate-800 text-white focus-visible:ring-indigo-500/50 focus-visible:ring-offset-0';
+const inputClassName = 'bg-paper border-sand text-earth focus-visible:ring-grass/50 focus-visible:ring-offset-0';
 
 export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
     const clues = question.clues ?? [];
@@ -33,7 +33,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
     return (
         <div className="space-y-6">
             <div className="space-y-2">
-                <label htmlFor={`${question.id}-text`} className="text-sm font-medium text-slate-300">Domanda</label>
+                <label htmlFor={`${question.id}-text`} className="text-sm font-medium text-earth">Domanda</label>
                 <Input
                     id={`${question.id}-text`}
                     value={question.text}
@@ -44,7 +44,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
             </div>
 
             <div className="space-y-2">
-                <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-slate-300">Soluzione</label>
+                <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-earth">Soluzione</label>
                 <Input
                     id={`${question.id}-answer`}
                     value={question.answer ?? ''}
@@ -56,8 +56,8 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
 
             <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-slate-300">
-                        Indizi <span className="font-mono text-slate-500">{clues.length}/{MAX_CLUES}</span>
+                    <span className="text-sm font-medium text-earth">
+                        Indizi <span className="font-mono text-earth-muted">{clues.length}/{MAX_CLUES}</span>
                     </span>
                     <Button
                         onClick={handleAdd}
@@ -74,7 +74,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
                 <ol className="space-y-2">
                     {clues.map((clue, index) => (
                         <li key={clue.id} className="flex items-center gap-2">
-                            <span className="size-7 flex-none rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400">
+                            <span className="size-7 flex-none rounded-full bg-sand flex items-center justify-center text-xs font-bold text-earth-muted">
                                 {index + 1}
                             </span>
                             <Input
@@ -91,7 +91,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
                                 disabled={index === 0}
                                 aria-label={`Sposta su indizio ${index + 1}`}
                                 title="Sposta su"
-                                className="flex-none text-slate-400 hover:text-white"
+                                className="flex-none text-earth-muted hover:text-earth"
                             >
                                 <ChevronUp className="size-4" />
                             </Button>
@@ -102,7 +102,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
                                 disabled={index === clues.length - 1}
                                 aria-label={`Sposta giù indizio ${index + 1}`}
                                 title="Sposta giù"
-                                className="flex-none text-slate-400 hover:text-white"
+                                className="flex-none text-earth-muted hover:text-earth"
                             >
                                 <ChevronDown className="size-4" />
                             </Button>
@@ -113,7 +113,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
                                 disabled={!canRemove}
                                 aria-label={`Rimuovi indizio ${index + 1}`}
                                 title="Rimuovi"
-                                className="flex-none text-slate-500 hover:text-red-400"
+                                className="flex-none text-earth-muted hover:text-brick"
                             >
                                 <Trash2 className="size-4" />
                             </Button>
@@ -122,7 +122,7 @@ export function CluesEditor({ question, onUpdate }: CluesEditorProps) {
                 </ol>
 
                 {clues.length === 0 && (
-                    <p className="text-sm text-slate-500 italic">Nessun indizio: aggiungine almeno uno.</p>
+                    <p className="text-sm text-earth-muted italic">Nessun indizio: aggiungine almeno uno.</p>
                 )}
             </div>
         </div>

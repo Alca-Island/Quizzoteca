@@ -20,17 +20,17 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
         {sortedPlayers.map((player, index) => (
           <div
             key={player.id}
-            className="flex items-center justify-between bg-slate-900/40 p-2 rounded-lg border border-white/5"
+            className="flex items-center justify-between bg-paper-dim p-2 rounded-none border border-outline"
           >
             <div className="flex items-center gap-2 overflow-hidden">
-              <div className={`flex-none size-6 rounded-full flex items-center justify-center text-xs font-bold ${index === 0 ? 'bg-yellow-500/20 text-yellow-500' : 'bg-slate-800 text-slate-500'
+              <div className={`flex-none size-6 rounded-full flex items-center justify-center text-xs font-bold ${index === 0 ? 'bg-ochre/20 text-earth' : 'bg-sand text-earth'
                 }`}>
                 {index + 1}
               </div>
-              <span className="truncate font-medium text-slate-200 text-sm">{player.name}</span>
+              <span className="truncate font-medium text-earth text-sm">{player.name}</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-mono font-bold text-indigo-400">{player.score}</span>
+              <span className="font-mono font-bold text-grass-dark">{player.score}</span>
               <div className="flex gap-1">
                 <Button variant="ghost" size="icon" className="size-6 h-6 w-6" onClick={() => onUpdateScore(player.id, -10)}>
                   <Minus className="size-3" />
@@ -57,26 +57,26 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <Card className={`relative overflow-hidden border-white/10 bg-slate-900/60 backdrop-blur-md transition-all duration-300 ${index === 0 ? 'border-yellow-500/30 shadow-[0_0_15px_rgba(234,179,8,0.1)]' : ''}`}>
+            <Card className={`relative overflow-hidden border-outline bg-paper transition-colors ${index === 0 ? 'border-ochre' : ''}`}>
               {index === 0 && (
                 <div className="absolute top-0 right-0 p-2">
-                  <Trophy className="size-4 text-yellow-500" />
+                  <Trophy className="size-4 text-ochre" />
                 </div>
               )}
 
               <div className="p-4 flex flex-col items-center gap-3">
                 <div className="text-center">
-                  <h3 className="font-bold text-white truncate max-w-[150px]">{player.name}</h3>
-                  <div className="text-3xl font-black text-indigo-400 font-mono my-1">
+                  <h3 className="font-bold text-earth truncate max-w-[150px]">{player.name}</h3>
+                  <div className="text-3xl font-black text-grass-dark font-mono my-1">
                     {player.score}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 bg-slate-950/50 rounded-lg p-1">
+                <div className="flex items-center gap-2 bg-paper rounded-none p-1">
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 hover:bg-red-500/20 hover:text-red-400"
+                    className="size-8 hover:bg-brick/10 hover:text-brick"
                     onClick={() => onUpdateScore(player.id, -10)}
                   >
                     <Minus className="size-3" />
@@ -84,7 +84,7 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 hover:bg-green-500/20 hover:text-green-400"
+                    className="size-8 hover:bg-grass/20 hover:text-grass-dark"
                     onClick={() => onUpdateScore(player.id, 10)}
                   >
                     <Plus className="size-3" />

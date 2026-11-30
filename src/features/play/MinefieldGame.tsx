@@ -28,8 +28,8 @@ export function MinefieldGame({ question, isRevealed }: { question: MinefieldQue
     return (
         <div className="w-full space-y-8 flex flex-col items-center">
             {/* Question Title - Outside the grid as per requirements */}
-            <Card className="bg-slate-900/60 border-white/10 backdrop-blur-xl p-8 text-center shadow-2xl w-full max-w-4xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
+            <Card className="bg-paper-dim border-outline  p-8 text-center  w-full max-w-4xl">
+                <h2 className="text-3xl md:text-4xl font-bold text-earth leading-tight">
                     {question.text}
                 </h2>
             </Card>
@@ -40,17 +40,27 @@ export function MinefieldGame({ question, isRevealed }: { question: MinefieldQue
                 {cells.map((cell, i) => (
                     <div
                         key={cell.id || i}
-                        className="relative w-full h-full cursor-pointer perspective-1000 group"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Casella ${i + 1}, ${isRevealed || revealedIndices.includes(i) ? 'rivelata' : 'coperta'}`}
+                        aria-pressed={isRevealed || revealedIndices.includes(i)}
+                        className="group relative h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass"
                         onClick={() => handleCellClick(i)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                handleCellClick(i);
+                            }
+                        }}
                     >
-                        <div className="relative w-full h-full rounded-xl overflow-hidden border-2 border-white/5 bg-slate-900/90 shadow-xl transition-all duration-300 transform group-hover:scale-[1.02] group-hover:border-indigo-500/30">
+                        <div className="relative h-full w-full overflow-hidden border-2 border-outline bg-paper-dim transition-colors group-hover:border-grass">
 
                             {/* Bottom Layer (Hidden Content) */}
-                            <div className="absolute inset-0 flex items-center justify-center p-4 bg-indigo-950/30">
+                            <div className="absolute inset-0 flex items-center justify-center p-4 bg-grass-dark/30">
                                 {cell.hiddenType === 'IMAGE' && cell.hiddenContent ? (
                                     <img src={cell.hiddenContent} className="w-full h-full object-contain pointer-events-none" alt="" />
                                 ) : (
-                                    <p className="text-white font-bold text-xl md:text-3xl text-center select-none break-words max-w-full">
+                                    <p className="text-earth font-bold text-xl md:text-3xl text-center select-none break-words max-w-full">
                                         {cell.hiddenContent}
                                     </p>
                                 )}
@@ -58,7 +68,7 @@ export function MinefieldGame({ question, isRevealed }: { question: MinefieldQue
 
                             {/* Top Layer (Visible Cover) */}
                             <motion.div
-                                className="absolute inset-0 bg-slate-800 flex items-center justify-center overflow-hidden"
+                                className="absolute inset-0 bg-sand flex items-center justify-center overflow-hidden"
                                 initial={false}
                                 animate={{ opacity: isRevealed || revealedIndices.includes(i) ? 0 : 1 }}
                                 transition={{ duration: 0.5 }}
@@ -66,7 +76,7 @@ export function MinefieldGame({ question, isRevealed }: { question: MinefieldQue
                                 {cell.coverImage ? (
                                     <img src={cell.coverImage} className="w-full h-full object-cover pointer-events-none" alt="" />
                                 ) : (
-                                    <div className="flex items-center justify-center w-full h-full bg-slate-800 text-slate-700 font-mono text-2xl font-bold border border-white/5">
+                                    <div className="flex items-center justify-center w-full h-full bg-sand text-earth font-mono text-2xl font-bold border border-outline">
                                         {i + 1}
                                     </div>
                                 )}

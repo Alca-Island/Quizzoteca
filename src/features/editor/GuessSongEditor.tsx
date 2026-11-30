@@ -8,7 +8,7 @@ interface GuessSongEditorProps {
     onUpdate: (updates: Partial<GuessSongQuestion>) => void;
 }
 
-const inputClassName = 'bg-slate-950 border-slate-800 text-white focus-visible:ring-indigo-500/50 focus-visible:ring-offset-0';
+const inputClassName = 'bg-paper border-sand text-earth focus-visible:ring-grass/50 focus-visible:ring-offset-0';
 
 /** Accepts "45", "1:30" or "1:02:03". Returns undefined for empty input, null when invalid. */
 function parseStartTime(value: string): number | undefined | null {
@@ -33,7 +33,7 @@ export function GuessSongEditor({ question, onUpdate }: GuessSongEditorProps) {
     return (
         <div className="space-y-6">
             <div className="space-y-2">
-                <label htmlFor={`${question.id}-text`} className="text-sm font-medium text-slate-300">Domanda</label>
+                <label htmlFor={`${question.id}-text`} className="text-sm font-medium text-earth">Domanda</label>
                 <Input
                     id={`${question.id}-text`}
                     value={question.text}
@@ -45,7 +45,7 @@ export function GuessSongEditor({ question, onUpdate }: GuessSongEditorProps) {
 
             <div className="grid gap-4 md:grid-cols-[1fr_10rem]">
                 <div className="space-y-2">
-                    <label htmlFor={`${question.id}-url`} className="text-sm font-medium text-slate-300">Link YouTube</label>
+                    <label htmlFor={`${question.id}-url`} className="text-sm font-medium text-earth">Link YouTube</label>
                     <Input
                         id={`${question.id}-url`}
                         value={question.youtubeUrl ?? ''}
@@ -55,11 +55,11 @@ export function GuessSongEditor({ question, onUpdate }: GuessSongEditorProps) {
                         aria-invalid={hasUrl && !videoId}
                     />
                     {hasUrl && !videoId && (
-                        <p className="text-xs text-red-400">Link YouTube non valido.</p>
+                        <p className="text-xs text-brick">Link YouTube non valido.</p>
                     )}
                 </div>
                 <div className="space-y-2">
-                    <label htmlFor={`${question.id}-start`} className="text-sm font-medium text-slate-300">Inizia da</label>
+                    <label htmlFor={`${question.id}-start`} className="text-sm font-medium text-earth">Inizia da</label>
                     <Input
                         id={`${question.id}-start`}
                         value={startText}
@@ -68,12 +68,12 @@ export function GuessSongEditor({ question, onUpdate }: GuessSongEditorProps) {
                         placeholder="0:00"
                         aria-invalid={startInvalid}
                     />
-                    {startInvalid && <p className="text-xs text-red-400">Usa 45 oppure 1:30.</p>}
+                    {startInvalid && <p className="text-xs text-brick">Usa 45 oppure 1:30.</p>}
                 </div>
             </div>
 
             {videoId && (
-                <div className="aspect-video w-full max-w-md overflow-hidden rounded-lg border border-slate-800 bg-black">
+                <div className="aspect-video w-full max-w-md overflow-hidden rounded-none border border-sand bg-black">
                     <iframe
                         src={`https://www.youtube-nocookie.com/embed/${videoId}?start=${question.startSeconds ?? 0}&rel=0`}
                         title="Anteprima canzone"
@@ -85,7 +85,7 @@ export function GuessSongEditor({ question, onUpdate }: GuessSongEditorProps) {
             )}
 
             <div className="space-y-2">
-                <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-slate-300">Soluzione</label>
+                <label htmlFor={`${question.id}-answer`} className="text-sm font-medium text-earth">Soluzione</label>
                 <Input
                     id={`${question.id}-answer`}
                     value={question.answer ?? ''}

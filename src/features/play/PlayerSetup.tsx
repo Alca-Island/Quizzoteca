@@ -40,13 +40,13 @@ export function PlayerSetup({ onStart, onBack }: PlayerSetupProps) {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <Card className="w-full max-w-md bg-slate-900/60 border-white/10 backdrop-blur-xl shadow-2xl shadow-indigo-500/10">
+      <Card className="w-full max-w-md bg-paper-dim border-outline   ">
         <CardHeader className="text-center">
-          <div className="mx-auto size-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-4">
-            <Users className="size-6 text-indigo-400" />
+          <div className="mx-auto size-12 rounded-full bg-grass/20 flex items-center justify-center mb-4">
+            <Users className="size-6 text-grass-dark" />
           </div>
-          <CardTitle className="text-2xl font-bold text-white">Who is playing?</CardTitle>
-          <p className="text-slate-400 text-sm">Add contestants to track their scores.</p>
+          <CardTitle className="text-2xl font-bold text-earth">Who is playing?</CardTitle>
+          <p className="text-earth-muted text-sm">Add contestants to track their scores.</p>
         </CardHeader>
 
         <CardContent className="space-y-6">
@@ -56,7 +56,7 @@ export function PlayerSetup({ onStart, onBack }: PlayerSetupProps) {
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="bg-slate-950/50 border-white/10 text-white focus:ring-indigo-500/50"
+              className="bg-paper border-outline text-earth focus:ring-grass/50"
             />
             <Button onClick={handleAddPlayer} variant="secondary">
               <Plus className="size-4" />
@@ -65,7 +65,7 @@ export function PlayerSetup({ onStart, onBack }: PlayerSetupProps) {
 
           <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
             {players.length === 0 && (
-              <div className="text-center py-8 text-slate-500 border border-dashed border-white/10 rounded-lg">
+              <div className="text-center py-8 text-earth-muted border border-dashed border-outline rounded-none">
                 No players added yet
               </div>
             )}
@@ -73,14 +73,14 @@ export function PlayerSetup({ onStart, onBack }: PlayerSetupProps) {
             {players.map((player) => (
               <div
                 key={player.id}
-                className="flex items-center justify-between p-3 rounded-lg bg-slate-950/30 border border-white/5 group"
+                className="flex items-center justify-between p-3 rounded-none bg-paper border border-outline group"
               >
-                <span className="font-medium text-slate-200">{player.name}</span>
+                <span className="font-medium text-earth">{player.name}</span>
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => handleRemovePlayer(player.id)}
-                  className="size-8 text-slate-500 hover:text-red-400 hover:bg-red-950/30 opacity-0 group-hover:opacity-100 transition-all"
+                  className="size-8 text-earth-muted opacity-100 transition-all group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-brick/10 hover:text-brick sm:opacity-0"
                 >
                   <Trash2 className="size-4" />
                 </Button>
