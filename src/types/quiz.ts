@@ -1,4 +1,4 @@
-export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES';
+export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES' | 'GUESS_SONG';
 
 export interface BaseQuestion {
   id: string;
@@ -56,7 +56,14 @@ export interface CluesQuestion extends BaseQuestion {
   clues: Clue[];
 }
 
-export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion;
+export interface GuessSongQuestion extends BaseQuestion {
+  type: 'GUESS_SONG';
+  youtubeUrl: string;
+  answer: string;
+  startSeconds?: number;
+}
+
+export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion | GuessSongQuestion;
 
 export type QuestionOfType<T extends QuestionType> = Extract<Question, { type: T }>;
 

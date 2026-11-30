@@ -11,6 +11,8 @@ import { MinefieldGame } from '../play/MinefieldGame';
 import { GuessFusionGame } from '../play/GuessFusionGame';
 import { MapGame } from '../play/MapGame';
 import { CluesControls, CluesGame } from '../play/CluesGame';
+import { GuessSongEditor } from '../editor/GuessSongEditor';
+import { GuessSongControls, GuessSongGame } from '../play/GuessSongGame';
 
 export interface QuestionTypeDefinition<Q extends Question> {
   /** Label shown in the editor "add question" buttons. */
@@ -82,6 +84,19 @@ export const QUESTION_TYPES: QuestionRegistry = {
     Editor: CluesEditor,
     renderGame: (props) => <CluesGame {...props} />,
     Controls: CluesControls,
+  },
+  GUESS_SONG: {
+    label: 'Guess the Song',
+    createDefault: () => ({
+      type: 'GUESS_SONG',
+      text: 'Che canzone è?',
+      timeLimit: 0,
+      youtubeUrl: '',
+      answer: '',
+    }),
+    Editor: GuessSongEditor,
+    renderGame: (props) => <GuessSongGame {...props} />,
+    Controls: GuessSongControls,
   },
 };
 
