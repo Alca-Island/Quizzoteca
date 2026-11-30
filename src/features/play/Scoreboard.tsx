@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '../../components/ui/button';
 import { Card } from '../../components/ui/card';
 import { Plus, Minus, Trophy } from 'lucide-react';
@@ -11,8 +12,16 @@ interface ScoreboardProps {
 }
 
 export function Scoreboard({ players, onUpdateScore, compact = false }: ScoreboardProps) {
-  // Sort players by score descending
-  const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+  const [frozenOrder, setFrozenOrder] = useState<Map<string, number> | null>(null);
+  const sortedPlayers = [...players].sort((a, b) =>
+    frozenOrder
+      ? (frozenOrder.get(a.id) ?? players.length) - (frozenOrder.get(b.id) ?? players.length)
+      : b.score - a.score
+  );
+  const freezeRanking = () => {
+    setFrozenOrder(new Map(sortedPlayers.map((player, index) => [player.id, index])));
+  };
+  const resumeRanking = () => setFrozenOrder(null);
 
   if (compact) {
     return (
@@ -29,7 +38,11 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
               </div>
               <span className="truncate font-medium text-earth text-sm">{player.name}</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div
+              className="flex items-center gap-3"
+              onMouseEnter={freezeRanking}
+              onMouseLeave={resumeRanking}
+            >
               <span className="font-mono font-bold text-grass-dark">{player.score}</span>
               <div className="flex gap-1">
                 <Button variant="ghost" size="icon" className="size-6 h-6 w-6" onClick={() => onUpdateScore(player.id, -10)}>
@@ -64,7 +77,11 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
                 </div>
               )}
 
-              <div className="p-4 flex flex-col items-center gap-3">
+              <div
+                className="p-4 flex flex-col items-center gap-3"
+                onMouseEnter={freezeRanking}
+                onMouseLeave={resumeRanking}
+              >
                 <div className="text-center">
                   <h3 className="font-bold text-earth truncate max-w-[150px]">{player.name}</h3>
                   <div className="text-3xl font-black text-grass-dark font-mono my-1">

@@ -1,5 +1,12 @@
 # React + TypeScript + Vite
 
+## Scoreboard
+
+Player scores update immediately. While the mouse is over a player's score
+and controls (or their card in the expanded view), the ranking stays fixed so
+repeated clicks keep targeting the same player. Moving the mouse away reorders
+the ranking using the latest scores.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
