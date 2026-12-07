@@ -4,6 +4,7 @@ import { Card } from '../../components/ui/card';
 import { Plus, Minus, Trophy } from 'lucide-react';
 import type { Player } from '../../types/game';
 import { motion } from 'framer-motion';
+import { getPlayerIcon } from './playerIcons';
 
 interface ScoreboardProps {
   players: Player[];
@@ -36,6 +37,7 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
                 }`}>
                 {index + 1}
               </div>
+              <img src={getPlayerIcon(player.iconId).src} alt="" className="size-8 shrink-0 object-contain" />
               <span className="truncate font-medium text-earth text-sm">{player.name}</span>
             </div>
             <div
@@ -83,7 +85,10 @@ export function Scoreboard({ players, onUpdateScore, compact = false }: Scoreboa
                 onMouseLeave={resumeRanking}
               >
                 <div className="text-center">
-                  <h3 className="font-bold text-earth truncate max-w-[150px]">{player.name}</h3>
+                  <div className="flex items-center justify-center gap-2">
+                    <img src={getPlayerIcon(player.iconId).src} alt="" className="size-8 shrink-0 object-contain" />
+                    <h3 className="font-bold text-earth truncate max-w-[150px]">{player.name}</h3>
+                  </div>
                   <div className="text-3xl font-black text-grass-dark font-mono my-1">
                     {player.score}
                   </div>

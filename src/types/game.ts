@@ -1,9 +1,11 @@
 import type { Question } from './quiz';
+import type { PlayerIconId } from '../features/play/playerIcons';
 
 export interface Player {
   id: string;
   name: string;
   score: number;
+  iconId?: PlayerIconId;
 }
 
 /**

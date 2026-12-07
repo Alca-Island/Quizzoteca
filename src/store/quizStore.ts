@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { QuizState, Question } from '../types/quiz';
-import type { GameSessionState } from '../types/game';
+import type { GameSessionState, Player } from '../types/game';
 
 // Simple UUID generator fallback
 const generateId = () => Math.random().toString(36).substring(2, 9);
 
 interface StoreState extends QuizState {
   activeSession: GameSessionState | null;
-  startSession: (quizId: string, players: any[]) => void;
+  startSession: (quizId: string, players: Player[]) => void;
   updateSession: (updates: Partial<GameSessionState>) => void;
   updatePlayerScore: (playerId: string, delta: number) => void;
   endSession: () => void;
