@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { Question, QuestionOfType, QuestionType } from '../../types/quiz';
-import { NAME_LIST_SIZE } from '../../types/quiz';
+import { NAME_LIST_SIZE, CLIMB_ROW_COUNT } from '../../types/quiz';
 import type { QuestionControlsProps, QuestionGameProps } from '../../types/game';
 import { generateId } from '../../lib/utils';
 import { AVAILABLE_MAPS } from '../../utils/mapImages';
@@ -16,6 +16,10 @@ import { GuessSongEditor } from '../editor/GuessSongEditor';
 import { GuessSongControls, GuessSongGame } from '../play/GuessSongGame';
 import { NameListEditor } from '../editor/NameListEditor';
 import { NameListControls, NameListGame } from '../play/NameListGame';
+import { ClimbEditor } from '../editor/ClimbEditor';
+import { ClimbControls, ClimbGame } from '../play/ClimbGame';
+
+const DEFAULT_CLIMB_SECONDS = 30;
 
 export interface QuestionTypeDefinition<Q extends Question> {
   /** Label shown in the editor "add question" buttons. */
@@ -112,6 +116,23 @@ export const QUESTION_TYPES: QuestionRegistry = {
     Editor: NameListEditor,
     renderGame: ({ question }) => <NameListGame question={question} />,
     Controls: NameListControls,
+  },
+  CLIMB: {
+    label: 'Climb',
+    createDefault: () => ({
+      type: 'CLIMB',
+      text: 'Nuova scalata',
+      timeLimit: 0,
+      rows: Array.from({ length: CLIMB_ROW_COUNT }, (_, i) => ({
+        id: generateId(),
+        text: '',
+        timeSeconds: DEFAULT_CLIMB_SECONDS,
+        points: i + 1,
+      })),
+    }),
+    Editor: ClimbEditor,
+    renderGame: ({ question }) => <ClimbGame question={question} />,
+    Controls: ClimbControls,
   },
 };
 
