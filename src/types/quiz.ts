@@ -1,4 +1,4 @@
-export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES' | 'GUESS_SONG';
+export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES' | 'GUESS_SONG' | 'NAME_LIST';
 
 export interface BaseQuestion {
   id: string;
@@ -63,7 +63,14 @@ export interface GuessSongQuestion extends BaseQuestion {
   startSeconds?: number;
 }
 
-export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion | GuessSongQuestion;
+export const NAME_LIST_SIZE = 20;
+
+export interface NameListQuestion extends BaseQuestion {
+  type: 'NAME_LIST';
+  names: string[];
+}
+
+export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion | GuessSongQuestion | NameListQuestion;
 
 export type QuestionOfType<T extends QuestionType> = Extract<Question, { type: T }>;
 

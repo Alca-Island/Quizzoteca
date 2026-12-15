@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## NameList
+
+Nell'editor, aggiungi una domanda NameList e compila le 20 caselle numerate.
+Durante il gioco, seleziona una casella per rivelare solo il nome corrispondente.
+Cambiando domanda, le caselle tornano coperte.
+
 ## Scoreboard
 
 Player scores update immediately. While the mouse is over a player's score

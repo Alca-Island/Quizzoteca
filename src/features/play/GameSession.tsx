@@ -17,6 +17,7 @@ interface GameSessionProps {
 
 export function GameSession({ section, players: initialPlayers, onExit }: GameSessionProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [questionVisit, setQuestionVisit] = useState(0);
   const [reveal, setReveal] = useState<RevealState>(INITIAL_REVEAL_STATE);
   const { updatePlayerScore, activeSession } = useQuizStore();
 
@@ -32,6 +33,7 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
 
   const goToQuestion = (index: number) => {
     setReveal(INITIAL_REVEAL_STATE);
+    setQuestionVisit((visit) => visit + 1);
     setCurrentQuestionIndex(index);
   };
 
@@ -110,7 +112,7 @@ export function GameSession({ section, players: initialPlayers, onExit }: GameSe
         <div className="flex-1 flex flex-col items-center gap-8 min-w-0 pb-12 px-4 max-w-7xl mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentQuestion.id}
+              key={`${currentQuestion.id}-${questionVisit}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

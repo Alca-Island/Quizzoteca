@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { Question, QuestionOfType, QuestionType } from '../../types/quiz';
+import { NAME_LIST_SIZE } from '../../types/quiz';
 import type { QuestionControlsProps, QuestionGameProps } from '../../types/game';
 import { generateId } from '../../lib/utils';
 import { AVAILABLE_MAPS } from '../../utils/mapImages';
@@ -13,6 +14,8 @@ import { MapGame } from '../play/MapGame';
 import { CluesControls, CluesGame } from '../play/CluesGame';
 import { GuessSongEditor } from '../editor/GuessSongEditor';
 import { GuessSongControls, GuessSongGame } from '../play/GuessSongGame';
+import { NameListEditor } from '../editor/NameListEditor';
+import { NameListControls, NameListGame } from '../play/NameListGame';
 
 export interface QuestionTypeDefinition<Q extends Question> {
   /** Label shown in the editor "add question" buttons. */
@@ -97,6 +100,18 @@ export const QUESTION_TYPES: QuestionRegistry = {
     Editor: GuessSongEditor,
     renderGame: (props) => <GuessSongGame {...props} />,
     Controls: GuessSongControls,
+  },
+  NAME_LIST: {
+    label: 'NameList',
+    createDefault: () => ({
+      type: 'NAME_LIST',
+      text: 'Nuova lista di nomi',
+      timeLimit: 0,
+      names: Array.from({ length: NAME_LIST_SIZE }, () => ''),
+    }),
+    Editor: NameListEditor,
+    renderGame: ({ question }) => <NameListGame question={question} />,
+    Controls: NameListControls,
   },
 };
 
