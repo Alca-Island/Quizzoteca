@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { Question, QuestionOfType, QuestionType } from '../../types/quiz';
-import { NAME_LIST_DEFAULT_SIZE, CLIMB_DEFAULT_ROW_COUNT } from '../../types/quiz';
+import { NAME_LIST_DEFAULT_SIZE, CLIMB_DEFAULT_ROW_COUNT, QUESTION_SET_DEFAULT_SIZE } from '../../types/quiz';
 import type { QuestionControlsProps, QuestionGameProps } from '../../types/game';
 import { generateId } from '../../lib/utils';
 import { AVAILABLE_MAPS } from '../../utils/mapImages';
@@ -18,6 +18,11 @@ import { NameListEditor } from '../editor/NameListEditor';
 import { NameListControls, NameListGame } from '../play/NameListGame';
 import { ClimbEditor } from '../editor/ClimbEditor';
 import { ClimbControls, ClimbGame } from '../play/ClimbGame';
+import { SimpleQuestionsEditor } from '../editor/SimpleQuestionsEditor';
+import { SimpleQuestionsControls, SimpleQuestionsGame } from '../play/SimpleQuestionsGame';
+import { MultiAnswerEditor } from '../editor/MultiAnswerEditor';
+import { MultiAnswerControls, MultiAnswerGame } from '../play/MultiAnswerGame';
+import { createMultiAnswerItem, createSimpleQuestionItem } from './questionSetItems';
 
 const DEFAULT_CLIMB_SECONDS = 30;
 
@@ -133,6 +138,30 @@ export const QUESTION_TYPES: QuestionRegistry = {
     Editor: ClimbEditor,
     renderGame: ({ question }) => <ClimbGame question={question} />,
     Controls: ClimbControls,
+  },
+  SIMPLE_QUESTIONS: {
+    label: 'Domande Semplici',
+    createDefault: () => ({
+      type: 'SIMPLE_QUESTIONS',
+      text: 'Domande semplici',
+      timeLimit: 0,
+      items: Array.from({ length: QUESTION_SET_DEFAULT_SIZE }, createSimpleQuestionItem),
+    }),
+    Editor: SimpleQuestionsEditor,
+    renderGame: (props) => <SimpleQuestionsGame {...props} />,
+    Controls: SimpleQuestionsControls,
+  },
+  MULTI_ANSWER: {
+    label: 'Risposta Multipla',
+    createDefault: () => ({
+      type: 'MULTI_ANSWER',
+      text: 'Risposta multipla',
+      timeLimit: 0,
+      items: Array.from({ length: QUESTION_SET_DEFAULT_SIZE }, createMultiAnswerItem),
+    }),
+    Editor: MultiAnswerEditor,
+    renderGame: (props) => <MultiAnswerGame {...props} />,
+    Controls: MultiAnswerControls,
   },
 };
 

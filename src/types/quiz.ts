@@ -1,4 +1,13 @@
-export type QuestionType = 'MINEFIELD' | 'GUESS_FUSION' | 'MAP' | 'CLUES' | 'GUESS_SONG' | 'NAME_LIST' | 'CLIMB';
+export type QuestionType =
+  | 'MINEFIELD'
+  | 'GUESS_FUSION'
+  | 'MAP'
+  | 'CLUES'
+  | 'GUESS_SONG'
+  | 'NAME_LIST'
+  | 'CLIMB'
+  | 'SIMPLE_QUESTIONS'
+  | 'MULTI_ANSWER';
 
 export interface BaseQuestion {
   id: string;
@@ -86,7 +95,44 @@ export interface ClimbQuestion extends BaseQuestion {
   rows: ClimbRow[];
 }
 
-export type Question = MinefieldQuestion | GuessFusionQuestion | MapQuestion | CluesQuestion | GuessSongQuestion | NameListQuestion | ClimbQuestion;
+export const QUESTION_SET_DEFAULT_SIZE = 5;
+export const QUESTION_SET_MAX_SIZE = 50;
+
+export interface SimpleQuestionItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface SimpleQuestionsQuestion extends BaseQuestion {
+  type: 'SIMPLE_QUESTIONS';
+  items: SimpleQuestionItem[];
+}
+
+export const MULTI_ANSWER_OPTION_COUNT = 4;
+
+export interface MultiAnswerItem {
+  id: string;
+  question: string;
+  options: string[]; // Always MULTI_ANSWER_OPTION_COUNT entries
+  correctIndex: number;
+}
+
+export interface MultiAnswerQuestion extends BaseQuestion {
+  type: 'MULTI_ANSWER';
+  items: MultiAnswerItem[];
+}
+
+export type Question =
+  | MinefieldQuestion
+  | GuessFusionQuestion
+  | MapQuestion
+  | CluesQuestion
+  | GuessSongQuestion
+  | NameListQuestion
+  | ClimbQuestion
+  | SimpleQuestionsQuestion
+  | MultiAnswerQuestion;
 
 export type QuestionOfType<T extends QuestionType> = Extract<Question, { type: T }>;
 

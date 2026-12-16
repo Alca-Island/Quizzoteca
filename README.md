@@ -2,7 +2,7 @@
 
 A web app to create and host quiz games. Build a quiz in the editor, then run it live with players and a scoreboard.
 
-Supported question types: Minefield, Guess Fusion, Map, Clues, Guess Song, NameList, Climb.
+Supported question types: Minefield, Guess Fusion, Map, Clues, Guess Song, NameList, Climb, Simple Questions, Multi Answer.
 
 ## Tech stack
 
