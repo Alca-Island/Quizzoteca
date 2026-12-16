@@ -155,6 +155,8 @@ export interface QuizState {
   quizzes: Quiz[];
   activeQuizId: string | null;
   addQuiz: (quiz: Omit<Quiz, 'id' | 'createdAt' | 'updatedAt' | 'sections'>) => void;
+  /** Adds an imported quiz as a new copy, never overwriting existing quizzes. */
+  importQuiz: (quiz: Pick<Quiz, 'title' | 'description' | 'sections'>) => void;
   updateQuiz: (id: string, updates: Partial<Quiz>) => void;
   deleteQuiz: (id: string) => void;
   setActiveQuiz: (id: string | null) => void;

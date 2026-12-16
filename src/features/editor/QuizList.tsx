@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { useQuizStore } from '../../store/quizStore';
 import { Button } from '../../components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '../../components/ui/card';
-import { Plus, Trash2, Calendar } from 'lucide-react';
+import { Plus, Trash2, Calendar, Download, Upload } from 'lucide-react';
 import { QuizEditor } from './QuizEditor';
+import { downloadQuizFile, parseQuizFile } from '../../lib/quizFile';
+import type { Quiz } from '../../types/quiz';
 
 export function QuizList() {
-  const { quizzes, addQuiz, deleteQuiz, setActiveQuiz } = useQuizStore();
+  const { quizzes, addQuiz, importQuiz, deleteQuiz, setActiveQuiz } = useQuizStore();
   const [isEditing, setIsEditing] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleCreateQuiz = () => {
     addQuiz({
@@ -29,6 +32,22 @@ export function QuizList() {
     }
   };
 
+  const handleExportQuiz = (e: React.MouseEvent, quiz: Quiz) => {
+    e.stopPropagation();
+    downloadQuizFile(quiz);
+  };
+
+  const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      importQuiz(parseQuizFile(await file.text()));
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : 'Impossibile importare il file.');
+    }
+  };
+
   if (isEditing) {
     return <QuizEditor onBack={() => setIsEditing(false)} />;
   }
@@ -40,10 +59,23 @@ export function QuizList() {
           <h2 className="text-3xl font-bold tracking-tight text-earth">My Quizzes</h2>
           <p className="text-earth-muted mt-1">Manage and create your quiz collection.</p>
         </div>
-        <Button onClick={handleCreateQuiz} className="gap-2" variant="premium">
-          <Plus className="size-4" />
-          Create Quiz
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={handleImportFile}
+            className="hidden"
+          />
+          <Button onClick={() => fileInputRef.current?.click()} className="gap-2" variant="outline">
+            <Upload className="size-4" />
+            Importa quiz
+          </Button>
+          <Button onClick={handleCreateQuiz} className="gap-2" variant="premium">
+            <Plus className="size-4" />
+            Create Quiz
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -92,6 +124,16 @@ export function QuizList() {
                 <span className="bg-sand px-2 py-1 rounded-full text-earth">
                   {quiz.sections.reduce((acc, s) => acc + s.questions.length, 0)} questions
                 </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Esporta il quiz ${quiz.title}`}
+                  title="Esporta quiz"
+                  className="h-8 w-8 text-earth-muted hover:text-grass-dark hover:bg-grass/10"
+                  onClick={(e) => handleExportQuiz(e, quiz)}
+                >
+                  <Download className="size-4" />
+                </Button>
                 <Button
                   variant="ghost"
                   size="icon"

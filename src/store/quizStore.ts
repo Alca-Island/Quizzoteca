@@ -35,6 +35,14 @@ export const useQuizStore = create<StoreState>()(
           ],
         })),
 
+      importQuiz: (quizData) =>
+        set((state) => ({
+          quizzes: [
+            ...state.quizzes,
+            { ...quizData, id: generateId(), createdAt: Date.now(), updatedAt: Date.now() },
+          ],
+        })),
+
       updateQuiz: (id, updates) =>
         set((state) => ({
           quizzes: state.quizzes.map((q) =>

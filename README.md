@@ -2,6 +2,8 @@
 
 A web app to create and host quiz games. Build a quiz in the editor, then run it live with players and a scoreboard.
 
+Quizzes are stored in the browser's `localStorage`. From "My Quizzes" each quiz can be exported to a `.json` file and imported back (always as a new copy), e.g. for backups or to move quizzes between browsers.
+
 Supported question types: Minefield, Guess Fusion, Map, Clues, Guess Song, NameList, Climb, Simple Questions, Multi Answer.
 
 ## Tech stack
