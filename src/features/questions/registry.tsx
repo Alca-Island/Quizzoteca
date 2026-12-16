@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { Question, QuestionOfType, QuestionType } from '../../types/quiz';
-import { NAME_LIST_SIZE, CLIMB_ROW_COUNT } from '../../types/quiz';
+import { NAME_LIST_DEFAULT_SIZE, CLIMB_DEFAULT_ROW_COUNT } from '../../types/quiz';
 import type { QuestionControlsProps, QuestionGameProps } from '../../types/game';
 import { generateId } from '../../lib/utils';
 import { AVAILABLE_MAPS } from '../../utils/mapImages';
@@ -111,7 +111,7 @@ export const QUESTION_TYPES: QuestionRegistry = {
       type: 'NAME_LIST',
       text: 'Nuova lista di nomi',
       timeLimit: 0,
-      names: Array.from({ length: NAME_LIST_SIZE }, () => ''),
+      names: Array.from({ length: NAME_LIST_DEFAULT_SIZE }, () => ''),
     }),
     Editor: NameListEditor,
     renderGame: ({ question }) => <NameListGame question={question} />,
@@ -123,7 +123,7 @@ export const QUESTION_TYPES: QuestionRegistry = {
       type: 'CLIMB',
       text: 'Nuova scalata',
       timeLimit: 0,
-      rows: Array.from({ length: CLIMB_ROW_COUNT }, (_, i) => ({
+      rows: Array.from({ length: CLIMB_DEFAULT_ROW_COUNT }, (_, i) => ({
         id: generateId(),
         text: '',
         timeSeconds: DEFAULT_CLIMB_SECONDS,

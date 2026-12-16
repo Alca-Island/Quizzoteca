@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Card } from '../../components/ui/card';
-import { NAME_LIST_SIZE, type NameListQuestion } from '../../types/quiz';
+import type { NameListQuestion } from '../../types/quiz';
 
 export function NameListGame({ question }: { question: NameListQuestion }) {
     const [revealed, setRevealed] = useState<number[]>([]);
@@ -16,18 +16,18 @@ export function NameListGame({ question }: { question: NameListQuestion }) {
             </Card>
 
             <ol className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-5xl">
-                {Array.from({ length: NAME_LIST_SIZE }, (_, index) => {
+                {(question.names ?? []).map((name, index) => {
                     const isRevealed = revealed.includes(index);
                     return (
                         <li key={index}>
                             <button
                                 type="button"
                                 onClick={() => revealName(index)}
-                                aria-label={isRevealed ? `Casella ${index + 1}, rivelata: ${question.names[index]}` : `Rivela casella ${index + 1}`}
+                                aria-label={isRevealed ? `Casella ${index + 1}, rivelata: ${name}` : `Rivela casella ${index + 1}`}
                                 aria-pressed={isRevealed}
                                 className={`min-h-20 w-full border-2 border-outline p-3 font-bold text-earth break-words focus-visible:outline focus-visible:outline-4 focus-visible:outline-grass ${isRevealed ? 'bg-grass/20' : 'bg-sand hover:border-grass'}`}
                             >
-                                {isRevealed ? question.names[index] : index + 1}
+                                {isRevealed ? name : index + 1}
                             </button>
                         </li>
                     );

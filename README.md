@@ -2,7 +2,7 @@
 
 ## NameList
 
-Nell'editor, aggiungi una domanda NameList e compila le 20 caselle numerate.
+Nell'editor, aggiungi una domanda NameList e compila le caselle numerate (20 di default, aggiungibili o rimovibili fino a 40).
 Durante il gioco, seleziona una casella per rivelare solo il nome corrispondente.
 Cambiando domanda, le caselle tornano coperte.
 

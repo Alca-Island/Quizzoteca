@@ -63,14 +63,16 @@ export interface GuessSongQuestion extends BaseQuestion {
   startSeconds?: number;
 }
 
-export const NAME_LIST_SIZE = 20;
+export const NAME_LIST_DEFAULT_SIZE = 20;
+export const NAME_LIST_MAX_SIZE = 40;
 
 export interface NameListQuestion extends BaseQuestion {
   type: 'NAME_LIST';
   names: string[];
 }
 
-export const CLIMB_ROW_COUNT = 10;
+export const CLIMB_DEFAULT_ROW_COUNT = 10;
+export const CLIMB_MAX_ROW_COUNT = 40;
 
 export interface ClimbRow {
   id: string;
