@@ -29,6 +29,12 @@
 
 - Non creare branch, fare commit o push senza una richiesta esplicita dell'utente.
 
+## Riepilogo delle modifiche
+
+- Se il task tocca almeno 2 file oppure aggiunge più di 100 righe di codice in totale, a fine lavoro mostra una tabella con le colonne: File | Tipo (nuovo/modificato/eliminato) | Cosa | Perché | Note e rischi.
+- Metti una riga per ogni file di codice scritto a mano. Escludi i lockfile e i file generati automaticamente.
+- In "Perché" spiega il motivo della modifica, non ripetere cosa fa.
+
 ## Lingua
 
 - Codice, nomi e commenti in inglese.
