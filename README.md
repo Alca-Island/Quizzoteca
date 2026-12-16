@@ -1,86 +1,54 @@
-# React + TypeScript + Vite
+# Quizzoteca
 
-## NameList
+A web app to create and host quiz games. Build a quiz in the editor, then run it live with players and a scoreboard.
 
-Nell'editor, aggiungi una domanda NameList e compila le caselle numerate (20 di default, aggiungibili o rimovibili fino a 40).
-Durante il gioco, seleziona una casella per rivelare solo il nome corrispondente.
-Cambiando domanda, le caselle tornano coperte.
+Supported question types: Minefield, Guess Fusion, Map, Clues, Guess Song, NameList, Climb.
 
-## Scoreboard
+## Tech stack
 
-Player scores update immediately. While the mouse is over a player's score
-and controls (or their card in the expanded view), the ranking stays fixed so
-repeated clicks keep targeting the same player. Moving the mouse away reorders
-the ranking using the latest scores.
+React 19, TypeScript, Vite, Tailwind CSS, Zustand, Framer Motion.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Requirements
 
-Currently, two official plugins are available:
+- Node.js 20.19+ (required by Vite 7)
+- npm
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the URL printed by Vite (by default `http://localhost:5173/Quizzoteca/`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run deploy` | Build and publish `dist/` to GitHub Pages |
+
+The app is served under the `/Quizzoteca/` base path (see `vite.config.ts`).
+
+## Project structure
+
 ```
+src/
+  components/          Shared layout and UI components
+  features/editor/     Quiz editor and per-type question editors
+  features/play/       Game session, scoreboard and per-type game views
+  features/questions/  Question type registry
+  store/               Zustand store (quizzes and game state)
+  types/               Quiz and game types
+  hooks/, lib/, utils/ Helpers
+```
+
+## Adding a question type
+
+1. Add the type to `QuestionType` and its interface to `Question` in `src/types/quiz.ts`.
+2. Create its editor in `src/features/editor/` and its game view in `src/features/play/`.
+3. Register it in `QUESTION_TYPES` in `src/features/questions/registry.tsx` (the build fails if it is missing).
